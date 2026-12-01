@@ -98,7 +98,7 @@
                             <th>ADDRESS</th>
                             <th style="width:110px">CONTACT NO</th>
                             <th style="width:30px">COUNT</th>
-                            <th style="width:100px">TOTAL LOAN</th>
+                            <th style="width:100px">ACTIVE LOAN</th>
                             <th style="width:110px">CLIENT SINCE</th>
                             <th style="width:110px">LATEST DUE DATE</th>
                             <th style="width:150px; text-align:center">ACTION</th>
@@ -1171,7 +1171,7 @@
             },
             { data: 'loan_count', class: 'text-center' },
             {
-                data: 'total_loan_amount', class: 'text-end',
+                data: 'latest_running_balance', class: 'text-end',
                 render: function (data, type, row) {
                     return Number(data).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                 }
