@@ -31,17 +31,16 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps  # CHANGE THIS - Use FTPS instead of FTP
           port: 21  # or 990 for implicit FTPS
-          server-dir: /www/lms/
+          server-dir: /www/
           exclude: |
             .git/**
             .github/**
             .gitignore
             .gitattributes
+            .env*
+            *.log
+            *.lock
+            *.json
             application/cache/**
             application/logs/**
-            *.log
-<<<<<<< HEAD
           # Remove delete-removed - not supported
-=======
-          # Remove delete-removed - not supported
->>>>>>> 4a7edefde13a7e99271fd4ae284c47127992f59e
