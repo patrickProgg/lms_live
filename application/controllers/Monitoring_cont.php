@@ -44,7 +44,7 @@ class Monitoring_cont extends CI_Controller
 
         $orderColumn = $columns[$orderColumnIndex];
 
-        $subquery = '(SELECT loan_id, SUM(amt) AS payment_total FROM tbl_payment GROUP BY loan_id) as p';
+        // $subquery = '(SELECT loan_id, SUM(amt) AS payment_total FROM tbl_payment GROUP BY loan_id) as p';
 
         $this->db->select('
             a.id,
@@ -56,12 +56,7 @@ class Monitoring_cont extends CI_Controller
             a.contact_no_2,
             CONCAT(a.contact_no_1, " | ", a.contact_no_2) AS contact_no,
             COUNT(b.id) AS loan_count,
-            COALESCE(SUM(
-                CASE 
-                    WHEN b.status = "overdue" THEN COALESCE(p.payment_total, 0)
-                    ELSE b.capital_amt
-                END
-            ), 0) AS total_loan_amount,
+            
             MAX(b.due_date) AS latest_due_date,
             (
                 SELECT b2.total_amt
@@ -73,7 +68,7 @@ class Monitoring_cont extends CI_Controller
 
         $this->db->from('tbl_client as a');
         $this->db->join('tbl_loan as b', 'b.cl_id = a.id', 'left');
-        $this->db->join($subquery, 'p.loan_id = b.id', 'left');
+        // $this->db->join($subquery, 'p.loan_id = b.id', 'left');
 
         if ($history) {
             $this->db->where('a.status', '1');
