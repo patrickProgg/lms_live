@@ -1828,6 +1828,7 @@
     function updateTotals(response, loanId, totalPayment, firstStatus) {
 
         console.log(firstStatus);
+
         const lastPaymentFor = response[response.length - 1].payment_for;
 
         $('#total_payment').text(Number(totalPayment).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
