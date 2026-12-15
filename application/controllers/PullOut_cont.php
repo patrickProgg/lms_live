@@ -89,19 +89,19 @@ class PullOut_cont extends CI_Controller
         $this->db->where('status !=', '1');
         $this->db->from('tbl_pull_out');
 
-        // if (!empty($searchValue)) {
-        //     $this->db->group_start();
-        //     $this->db->like('id', $searchValue);
-        //     $this->db->or_like('date_added', $searchValue);
-        //     $this->db->or_like('process_fee', $searchValue);
-        //     $this->db->or_like('ticket', $searchValue);
-        //     $this->db->or_like('profit_share', $searchValue);
-        //     $this->db->or_like('pull_out', $searchValue);
-        //     $this->db->or_like('pull_out_capital', $searchValue);
-        //     $this->db->or_like('christmas', $searchValue);
-        //     $this->db->or_like('total_pull_out', $searchValue);
-        //     $this->db->group_end();
-        // }
+        if (!empty($searchValue)) {
+            $this->db->group_start();
+            $this->db->like('id', $searchValue);
+            $this->db->or_like('date_added', $searchValue);
+            $this->db->or_like('process_fee', $searchValue);
+            $this->db->or_like('ticket', $searchValue);
+            $this->db->or_like('profit_share', $searchValue);
+            $this->db->or_like('pull_out', $searchValue);
+            $this->db->or_like('pull_out_capital', $searchValue);
+            $this->db->or_like('christmas', $searchValue);
+            $this->db->or_like('total_pull_out', $searchValue);
+            $this->db->group_end();
+        }
 
         $totalRow = $this->db->get()->row();
         $totalFee = $totalRow->process_fee ?? 0;
