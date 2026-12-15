@@ -28,7 +28,8 @@ class PullOut_cont extends CI_Controller
             4 => 'profit_share',
             5 => 'pull_out',
             6 => 'pull_out_capital',
-            7 => 'total_pull_out'
+            7 => 'christmas',
+            8 => 'total_pull_out'
         ];
 
         $orderColumn = $columns[$orderColumnIndex];
@@ -41,6 +42,7 @@ class PullOut_cont extends CI_Controller
             profit_share, 
             pull_out, 
             pull_out_capital,
+            christmas,
             total_pull_out
         ');
 
@@ -60,6 +62,8 @@ class PullOut_cont extends CI_Controller
             $this->db->or_like('ticket', $searchValue);
             $this->db->or_like('profit_share', $searchValue);
             $this->db->or_like('pull_out', $searchValue);
+            $this->db->or_like('pull_out_capital', $searchValue);
+            $this->db->or_like('christmas', $searchValue);
             $this->db->or_like('total_pull_out', $searchValue);
             $this->db->group_end();
         }
@@ -79,6 +83,7 @@ class PullOut_cont extends CI_Controller
         $this->db->select_sum('profit_share');
         $this->db->select_sum('pull_out');
         $this->db->select_sum('pull_out_capital');
+        $this->db->select_sum('christmas');
         $this->db->select_sum('total_pull_out');
 
         $this->db->where('status !=', '1');
@@ -92,6 +97,8 @@ class PullOut_cont extends CI_Controller
             $this->db->or_like('ticket', $searchValue);
             $this->db->or_like('profit_share', $searchValue);
             $this->db->or_like('pull_out', $searchValue);
+            $this->db->or_like('pull_out_capital', $searchValue);
+            $this->db->or_like('christmas', $searchValue);
             $this->db->or_like('total_pull_out', $searchValue);
             $this->db->group_end();
         }
@@ -102,6 +109,7 @@ class PullOut_cont extends CI_Controller
         $totalProfit = $totalRow->profit_share ?? 0;
         $totalPullOut = $totalRow->pull_out ?? 0;
         $totalPullOutCapital = $totalRow->pull_out_capital ?? 0;
+        $totalChristmas = $totalRow->christmas ?? 0;
         $totalAmount = $totalRow->total_pull_out ?? 0;
 
         echo json_encode([
@@ -113,6 +121,7 @@ class PullOut_cont extends CI_Controller
             "total_profit" => $totalProfit,
             "total_pull_out" => $totalPullOut,
             "total_pull_out_capital" => $totalPullOutCapital,
+            "total_christmas" => $totalChristmas,
             "total_amt" => $totalAmount,
             "data" => $data
         ]);
@@ -125,6 +134,7 @@ class PullOut_cont extends CI_Controller
         $profit_share = $this->input->post('profit');
         $pull_out = $this->input->post('pull_out');
         $pull_out_capital = $this->input->post('pull_out_capital');
+        $christmas = $this->input->post('christmas');
 
         $pull_out_details = [
             'process_fee' => $process_fee,
@@ -132,6 +142,7 @@ class PullOut_cont extends CI_Controller
             'profit_share' => $profit_share,
             'pull_out' => $pull_out,
             'pull_out_capital' => $pull_out_capital,
+            'christmas' => $christmas,
             'total_pull_out' => $total_pull_out,
             'date_added' => $this->input->post('date_added'),
         ];
@@ -150,6 +161,7 @@ class PullOut_cont extends CI_Controller
             $this->db->set('profit', 'profit + ' . $profit_share, FALSE);
             $this->db->set('expansion', 'expansion + ' . $pull_out, FALSE);
             $this->db->set('capital', 'capital + ' . $pull_out_capital, FALSE);
+            $this->db->set('christmas', 'christmas + ' . $christmas, FALSE);
             $this->db->set('pull_out_bal', 'pull_out_bal + ' . $total_pull_out, FALSE);
             $this->db->where('id', 1);
             $this->db->update('tbl_balance');
@@ -171,7 +183,7 @@ class PullOut_cont extends CI_Controller
     public function update_pull_out($id)
     {
         // Get old record
-        $old_record = $this->db->select('process_fee, ticket, profit_share, pull_out, pull_out_capital, total_pull_out')
+        $old_record = $this->db->select('process_fee, ticket, profit_share, pull_out, pull_out_capital, total_pull_out, christmas')
             ->where('id', $id)
             ->get('tbl_pull_out')
             ->row();
@@ -191,6 +203,7 @@ class PullOut_cont extends CI_Controller
             'profit_share' => 'profit',
             'pull_out' => 'expansion',
             'pull_out_capital' => 'capital',
+            'christmas' => 'christmas',
             'total_pull_out' => 'pull_out_bal'
         ];
 
@@ -201,6 +214,7 @@ class PullOut_cont extends CI_Controller
             'profit_share' => 'profit',
             'pull_out' => 'pull_out',
             'pull_out_capital' => 'pull_out_capital',
+            'christmas' => 'christmas',
             'total_pull_out' => 'total_amt'  // Special case
         ];
 
@@ -262,7 +276,7 @@ class PullOut_cont extends CI_Controller
         $id = $this->input->post('id');
 
         // Get the full record before deleting/archiving
-        $record = $this->db->select('process_fee, ticket, profit_share, pull_out, pull_out_capital, total_pull_out')
+        $record = $this->db->select('process_fee, ticket, profit_share, pull_out, pull_out_capital, total_pull_out, christmas')
             ->where('id', $id)
             ->get('tbl_pull_out')
             ->row();
@@ -281,6 +295,7 @@ class PullOut_cont extends CI_Controller
         $profit_share = (float) $record->profit_share ?: 0;
         $pull_out = (float) $record->pull_out ?: 0;
         $pull_out_capital = (float) $record->pull_out_capital ?: 0;
+        $christmas = (float) $record->christmas ?: 0;
         $total_pull_out = (float) $record->total_pull_out ?: 0;
 
         // Soft delete - set status to 1 (archived/deleted)
@@ -302,6 +317,7 @@ class PullOut_cont extends CI_Controller
             $this->db->set('profit', 'profit - ' . $profit_share, FALSE);
             $this->db->set('expansion', 'expansion - ' . $pull_out, FALSE);
             $this->db->set('capital', 'capital - ' . $pull_out_capital, FALSE);
+            $this->db->set('christmas', 'christmas - ' . $christmas, FALSE);
             $this->db->set('pull_out_bal', 'pull_out_bal - ' . $total_pull_out, FALSE);
             $this->db->where('id', 1);
             $this->db->update('tbl_balance');
@@ -334,6 +350,7 @@ class PullOut_cont extends CI_Controller
             'profit' => $result->profit ?? 0,
             'expansion' => $result->expansion ?? 0,
             'capital' => $result->capital ?? 0,
+            'christmas' => $result->christmas ?? 0,
             'total_pullout' => $result->pull_out_bal ?? 0
         ]);
     }
@@ -347,7 +364,7 @@ class PullOut_cont extends CI_Controller
         $date_added = $this->input->post('date');
 
         // Validate category
-        $allowed_categories = ['processing_fee', 'ticket', 'profit', 'expansion', 'capital'];
+        $allowed_categories = ['processing_fee', 'ticket', 'profit', 'expansion', 'capital', 'christmas'];
         if (!in_array($category, $allowed_categories)) {
             echo json_encode([
                 'status' => 'error',
@@ -400,6 +417,10 @@ class PullOut_cont extends CI_Controller
                 $current_category_balance = floatval($balance->capital);
                 $category_label = 'Capital';
                 break;
+            case 'christmas':
+                $current_category_balance = floatval($balance->christmas);
+                $category_label = 'Christmas';
+                break;
         }
 
         // Check if the amount is equal to or less than the category balance
@@ -447,6 +468,9 @@ class PullOut_cont extends CI_Controller
                 break;
             case 'capital':
                 $update_data['capital'] = $current_category_balance - $amount;
+                break;
+            case 'christmas':
+                $update_data['christmas'] = $current_category_balance - $amount;
                 break;
         }
 
@@ -530,7 +554,7 @@ class PullOut_cont extends CI_Controller
         }
 
         // Check if category is valid
-        $allowed_categories = ['processing_fee', 'ticket', 'profit', 'expansion', 'capital'];
+        $allowed_categories = ['processing_fee', 'ticket', 'profit', 'expansion', 'capital', 'christmas'];
         if (!in_array($category, $allowed_categories)) {
             echo json_encode(['status' => 'error', 'message' => 'Invalid category selected.']);
             return;
