@@ -153,6 +153,26 @@
         border-color: #4e73df;
         box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
     }
+
+    .overdue-card {
+        position: relative;
+        overflow: visible;
+        z-index: 2;
+    }
+
+    #overdueList {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        width: 100%;
+        max-height: 240px;
+        overflow-y: auto;
+        margin-top: 0 !important;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+        z-index: 20;
+    }
 </style>
 <div id="seasonal-banner" class="seasonal-banner mt-3" role="status" aria-live="polite" hidden>
     <div class="seasonal-banner-copy">
@@ -440,7 +460,7 @@
                         <div class="row no-gutters align-items-center flex-grow-1">
                             <div class="col mr-2">
                                 <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
-                                    Overdue Loanssss
+                                    Overdue Loans
                                 </div>
                                 <div class="h5 mb-0 font-weight-bold text-gray-800">
                                     <?php echo $overdue_loans_total ?? 0; ?>
@@ -454,10 +474,10 @@
                                     </button>
                                 </div>
                                 <!-- Hidden list of overdue clients -->
-                                <div id="overdueList" style="display: none;">
+                                   <div id="overdueList" style="display: none;">
                                     <?php if (!empty($overdue_clients)): ?>
                                         <?php
-                                         $names = array_column($overdue_clients, 'full_name');
+                                        $names = array_column($overdue_clients, 'full_name');
                                         $unique_names = array_unique($names);
                                         ?>
                                         <ul class="list-group">
