@@ -457,7 +457,7 @@
                                 <div id="overdueList" style="display: none;">
                                     <?php if (!empty($overdue_clients)): ?>
                                         <?php
-                                        $names = array_column($overdue_clients, 'full_name');
+                                         $names = array_column($overdue_clients, 'full_name');
                                         $unique_names = array_unique($names);
                                         ?>
                                         <ul class="list-group">
