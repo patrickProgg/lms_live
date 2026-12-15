@@ -124,11 +124,11 @@
                                                 </label>
                                                 <select class="form-select  expense-type">
                                                     <option value="">Select type</option>
-                                                    <option value="gas">⛽ Gas</option>
-                                                    <option value="meal">🍽️ Meal</option>
-                                                    <option value="motor_shop">🔧 Motor Shop</option>
-                                                    <option value="ca">💰 Cash Advance</option>
-                                                    <option value="other">📌 Other</option>
+                                                    <option value="gas">Gas</option>
+                                                    <option value="meal">Meal</option>
+                                                    <option value="motor_shop">Motor Shop</option>
+                                                    <option value="ca">Cash Advance</option>
+                                                    <option value="other">Other</option>
                                                 </select>
 
                                                 <input type="text"
@@ -306,11 +306,11 @@
                     </label>
                     <select class="form-select  expense-type">
                         <option value="">Select type</option>
-                        <option value="gas">⛽ Gas</option>
-                        <option value="meal">🍽️ Meal</option>
-                        <option value="motor_shop">🔧 Motor Shop</option>
-                        <option value="ca">💰 Cash Advance</option>
-                        <option value="other">📌 Other</option>
+                        <option value="gas">Gas</option>
+                        <option value="meal">Meal</option>
+                        <option value="motor_shop">Motor Shop</option>
+                        <option value="ca">Cash Advance</option>
+                        <option value="other">Other</option>
                     </select>
 
                     <input type="text"
@@ -545,11 +545,11 @@
                         </label>
                         <select class="form-select  expense-type">
                             <option value="">Select type</option>
-                            <option value="gas">⛽ Gas</option>
-                            <option value="meal">🍽️ Meal</option>
-                            <option value="motor_shop">🔧 Motor Shop</option>
-                            <option value="ca">💰 Cash Advance</option>
-                            <option value="other">📌 Other</option>
+                            <option value="gas">Gas</option>
+                            <option value="meal">Meal</option>
+                            <option value="motor_shop">Motor Shop</option>
+                            <option value="ca">Cash Advance</option>
+                            <option value="other">Other</option>
                         </select>
 
                         <input type="text"
