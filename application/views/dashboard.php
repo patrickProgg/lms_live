@@ -435,7 +435,7 @@
             </div>
 
             <div class="col-md-12 d-flex mt-3">
-                <div class="card border-left-warning shadow h-100 w-100">
+                <div class="card border-left-warning shadow h-100 w-100 overdue-card">
                     <div class="card-body py-2 d-flex flex-column justify-content-between">
                         <div class="row no-gutters align-items-center flex-grow-1">
                             <div class="col mr-2">
@@ -454,7 +454,7 @@
                                     </button>
                                 </div>
                                 <!-- Hidden list of overdue clients -->
-                                <div id="overdueList" style="display: none; margin-top: 10px;">
+                                <div id="overdueList" style="display: none;">
                                     <?php if (!empty($overdue_clients)): ?>
                                         <?php
                                         $names = array_column($overdue_clients, 'full_name');
