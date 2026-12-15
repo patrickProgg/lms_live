@@ -486,6 +486,13 @@
             color: #fff;
         }
 
+        body.dashboard-page.seasonal-christmas .seasonal-readable-heading,
+        body.dashboard-page.seasonal-halloween .seasonal-readable-heading,
+        body.dashboard-page.seasonal-newyear .seasonal-readable-heading {
+            color: #fff !important;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, .4);
+        }
+
         @media (max-width: 576px) {
             .seasonal-banner { margin-left: 12px; margin-right: 12px; padding: 12px 14px; }
             .seasonal-banner-countdown { max-width: 115px; }
