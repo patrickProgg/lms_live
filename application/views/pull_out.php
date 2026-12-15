@@ -59,6 +59,84 @@
         color: white;
     }
 
+    .withdrawal-category-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .withdrawal-category-option {
+        position: relative;
+        min-width: 0;
+        margin: 0;
+        padding-left: 0;
+    }
+
+    .withdrawal-category-option .form-check-input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+        opacity: 0;
+    }
+
+    .withdrawal-category-option .form-check-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 58px;
+        padding: 9px 12px;
+        border: 1px solid #dce3ea;
+        border-radius: 9px;
+        background: #fff;
+        color: #405264;
+        font-size: .88rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+    }
+
+    .withdrawal-category-option .form-check-label:hover {
+        border-color: #9eb6ca;
+        background: #f8fafc;
+    }
+
+    .withdrawal-category-option .form-check-label i {
+        display: inline-flex;
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        background: #f0f4f7;
+        color: #536c83 !important;
+        font-size: 14px;
+    }
+
+    .withdrawal-category-option .form-check-input:checked + .form-check-label {
+        border-color: #245b87;
+        background: #eef5fb;
+        color: #18324b;
+        box-shadow: inset 0 0 0 1px #245b87;
+    }
+
+    .withdrawal-category-option .form-check-input:checked + .form-check-label i {
+        background: #dcebf7;
+        color: #245b87 !important;
+    }
+
+    .withdrawal-category-option .form-check-input:focus-visible + .form-check-label {
+        outline: 3px solid rgba(76, 134, 179, .25);
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 575.98px) {
+        .withdrawal-category-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
     /* Soft background colors for badges */
     .bg-warning-soft {
         background-color: #fff3cd !important;
@@ -611,48 +689,48 @@
                                         <label class="form-label fw-bold text-muted small mb-2">
                                             <i class="fas fa-tags me-1"></i> WITHDRAWAL CATEGORY
                                         </label>
-                                        <div class="d-flex gap-3 flex-wrap">
-                                            <div class="form-check">
+                                        <div class="withdrawal-category-grid">
+                                            <div class="form-check withdrawal-category-option">
                                                 <input class="form-check-input" type="radio" id="fee_processing"
                                                     name="withdrawal_category" value="processing_fee"
                                                     data-label="Processing Fee">
                                                 <label class="form-check-label" for="fee_processing">
-                                                    <i class="fas fa-receipt text-danger me-1"></i> Processing Fee
+                                                    <i class="fas fa-receipt"></i> Processing Fee
                                                 </label>
                                             </div>
-                                            <div class="form-check">
+                                            <div class="form-check withdrawal-category-option">
                                                 <input class="form-check-input" type="radio" id="fee_ticket"
                                                     name="withdrawal_category" value="ticket" data-label="Ticket">
                                                 <label class="form-check-label" for="fee_ticket">
-                                                    <i class="fas fa-ticket-alt text-warning me-1"></i> Ticket
+                                                    <i class="fas fa-ticket-alt"></i> Ticket
                                                 </label>
                                             </div>
-                                            <div class="form-check">
+                                            <div class="form-check withdrawal-category-option">
                                                 <input class="form-check-input" type="radio" id="fee_profit"
                                                     name="withdrawal_category" value="profit" data-label="Profit">
                                                 <label class="form-check-label" for="fee_profit">
-                                                    <i class="fas fa-chart-line text-success me-1"></i> Profit
+                                                    <i class="fas fa-chart-line"></i> Profit
                                                 </label>
                                             </div>
-                                            <div class="form-check">
+                                            <div class="form-check withdrawal-category-option">
                                                 <input class="form-check-input" type="radio" id="fee_expansion"
                                                     name="withdrawal_category" value="expansion" data-label="Expansion">
                                                 <label class="form-check-label" for="fee_expansion">
-                                                    <i class="fas fa-expand-arrows-alt text-info me-1"></i> Expansion
+                                                    <i class="fas fa-expand-arrows-alt"></i> Expansion
                                                 </label>
                                             </div>
-                                            <div class="form-check">
+                                            <div class="form-check withdrawal-category-option">
                                                 <input class="form-check-input" type="radio" id="fee_capital"
                                                     name="withdrawal_category" value="capital" data-label="Capital">
                                                 <label class="form-check-label" for="fee_capital">
-                                                    <i class="fas fa-building text-primary me-1"></i> Capital
+                                                    <i class="fas fa-building"></i> Capital
                                                 </label>
                                             </div>
-                                            <div class="form-check">
+                                            <div class="form-check withdrawal-category-option">
                                                 <input class="form-check-input" type="radio" id="fee_christmas"
                                                     name="withdrawal_category" value="christmas" data-label="Christmas">
                                                 <label class="form-check-label" for="fee_christmas">
-                                                    <i class="fas fa-tree text-success me-1"></i> Christmas Fund
+                                                    <i class="fas fa-tree"></i> Christmas Fund
                                                 </label>
                                             </div>
                                         </div>
