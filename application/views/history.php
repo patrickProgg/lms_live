@@ -85,15 +85,17 @@
                             <table id="pull_out_table" class="table table-hover mb-0" style="width:100%">
                                 <thead class="table-secondary">
                                     <tr>
-                                        <th style="width: 5%; vertical-align: middle; text-align:center;">NO</th>
-                                        <th style="width: 10%; vertical-align: middle;">DATE</th>
-                                        <th style="width: 12%; vertical-align: middle;">PROCESSING FEE</th>
-                                        <th style="width: 12%; vertical-align: middle;">TICKET AMT</th>
-                                        <th style="width: 12%; vertical-align: middle;">SHARING PROFIT</th>
-                                        <th style="width: 12%; vertical-align: middle;">PULL OUT 2%</th>
-                                        <th style="width: 12%; vertical-align: middle;">PULL OUT CAPITAL</th>
-                                        <th style="width: 12%; vertical-align: middle;">TOTAL AMT</th>
-                                        <th style="width: 20%; vertical-align: middle; text-align: center;">ACTION</th>
+                                        <th style="width: 4%;  vertical-align: middle; text-align:center;">NO</th>
+                                        <th style="width: 9%;  vertical-align: middle;">DATE</th>
+                                        <th style="width: 10%; vertical-align: middle;">PROCESSING FEE</th>
+                                        <th style="width: 10%; vertical-align: middle;">TICKET AMT</th>
+                                        <th style="width: 10%; vertical-align: middle;">SHARING PROFIT</th>
+                                        <th style="width: 10%; vertical-align: middle;">PONDO PULL OUT FOR EXPANSION
+                                        </th>
+                                        <th style="width: 10%; vertical-align: middle;">PULL OUT CAPITAL</th>
+                                        <th style="width: 10%; vertical-align: middle;">CHRISTMAS FUND</th>
+                                        <th style="width: 10%; vertical-align: middle;">TOTAL AMT</th>
+                                        <th style="width: 26%; vertical-align: middle; text-align: center;">ACTION</th>
                                     </tr>
                                 </thead>
                                 <tbody></tbody>
@@ -356,7 +358,7 @@
             data: function (d) {
                 d.start = d.start || 0;
                 d.length = d.length || 10;
-                d.history = true;
+                d.history = 1;
             },
             dataType: 'json',
             error: function (xhr, status, error) {
@@ -486,6 +488,13 @@
                 }
             },
             {
+                data: 'christmas',
+                class: 'text-end',
+                render: function (data, type, row) {
+                    return Number(data).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                }
+            },
+            {
                 data: 'total_pull_out',
                 class: 'text-end',
                 render: function (data, type, row) {
@@ -498,8 +507,11 @@
                 className: 'text-center',
                 render: function (data, type, row) {
                     return `
-                        <button class="btn btn-sm btn-danger" onclick="recoverBtn('${data}','pull_out')">
+                        <button class="btn btn-sm btn-success" onclick="recoverBtn('${data}','pull_out')">
                             <i class="fas fa-undo"></i> Recover
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deletePermanentBtn('${data}','pull_out')">
+                            <i class="fas fa-trash-alt"></i> Delete
                         </button>
                     `;
                 }
@@ -569,13 +581,15 @@
                 className: 'text-center',
                 render: function (data, type, row) {
                     return `
-                        <button class="btn btn-sm btn-danger" onclick="recoverBtn('${data}','expenses')">
+                        <button class="btn btn-sm btn-success" onclick="recoverBtn('${data}','expenses')">
                             <i class="fas fa-undo"></i> Recover
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deletePermanentBtn('${data}','expenses')">
+                            <i class="fas fa-trash-alt"></i> Delete
                         </button>
                     `;
                 }
             }
-
         ]
     });
 
@@ -639,6 +653,65 @@
         });
     }
 
+    function deletePermanentBtn(id, type) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "This action will permanently delete the data!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Show loading Swal
+                Swal.fire({
+                    title: 'Deleting...',
+                    html: 'Please wait while data is being deleted.',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+
+                $.ajax({
+                    url: "<?php echo base_url('Monitoring_cont/delete_permanent'); ?>",
+                    type: 'POST',
+                    data: {
+                        id: id,
+                        type: type
+                    },
+                    dataType: 'json',
+                    success: function (res) {
+                        Swal.close(); // Close loading Swal
+
+                        Swal.fire({
+                            title: 'Deleted!',
+                            text: res.message,
+                            icon: 'success',
+                            timer: 800,
+                            showConfirmButton: false,
+                            timerProgressBar: true
+                        }).then(() => {
+                            if (type === "client") {
+                                client_table.ajax.reload();
+                            } else if (type === "pull_out") {
+                                pull_out_table.ajax.reload();
+                            } else {
+                                expenses_table.ajax.reload();
+                            }
+                        });
+                    },
+                    error: function (err) {
+                        Swal.close(); // Close loading Swal
+                        console.log(err);
+                        Swal.fire('Error', 'Server error. Check console.', 'error');
+                    }
+                });
+            }
+        });
+    }
 
     function openViewModal(id, fullname, address, acc_no) {
         $('#viewLoaner').modal('show');
