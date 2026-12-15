@@ -1105,7 +1105,7 @@
             document.getElementById('seasonal-banner-icon').textContent = isHalloween ? '👻' : isChristmas ? '🎄' : '🎉';
             document.getElementById('seasonal-banner-title').textContent = isHalloween
                 ? 'Spooky season is here'
-                : isChristmas ? 'Merry Christmas season' : 'Happy New Year season';
+                : isChristmas ? 'Christmas Season' : 'New Year Season';
             document.getElementById('seasonal-banner-date').textContent = date.toLocaleDateString(undefined, {
                 weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
             });
