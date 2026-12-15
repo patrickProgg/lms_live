@@ -284,7 +284,7 @@
                                         <div class="row mb-4">
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-muted small mb-2">
-                                                    <i class="fas fa-chart-line me-1"></i> PULL OUT 2%
+                                                    <i class="fas fa-chart-line me-1"></i> FOR EXPANSION
                                                 </label>
                                                 <div class="input-group">
                                                     <span class="input-group-text bg-light border-0 fw-bold">₱</span>
