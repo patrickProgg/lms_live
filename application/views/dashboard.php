@@ -440,7 +440,7 @@
                         <div class="row no-gutters align-items-center flex-grow-1">
                             <div class="col mr-2">
                                 <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
-                                    Overdue Loans
+                                    Overdue Loanssss
                                 </div>
                                 <div class="h5 mb-0 font-weight-bold text-gray-800">
                                     <?php echo $overdue_loans_total ?? 0; ?>
