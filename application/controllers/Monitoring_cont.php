@@ -20,16 +20,119 @@ class Monitoring_cont extends CI_Controller
         parent::__construct();
     }
 
+    // public function get_client()
+    // {
+    //     $start = $this->input->post('start');
+    //     $length = $this->input->post('length');
+    //     $searchValue = trim($this->input->post('search')['value']);
+    //     $history = $this->input->post('history');
+
+    //     $order = $this->input->post('order');
+    //     $orderColumnIndex = isset($order[0]['column']) ? $order[0]['column'] : 0;
+    //     $orderDir = isset($order[0]['dir']) ? $order[0]['dir'] : 'DESC';
+
+    //     $columns = [
+    //         0 => 'a.acc_no',
+    //         1 => 'a.full_name',
+    //         2 => 'a.address',
+    //         3 => 'contact_no',
+    //         4 => 'loan_count',
+    //         5 => 'latest_running_balance',
+    //         6 => 'a.date_added',
+    //         7 => 'latest_due_date'
+    //     ];
+
+    //     $orderColumn = $columns[$orderColumnIndex];
+
+    //     $subquery = '(SELECT loan_id, SUM(amt) AS payment_total FROM tbl_payment GROUP BY loan_id) as p';
+
+    //     $this->db->select('
+    //         a.id,
+    //         a.acc_no,
+    //         a.full_name,
+    //         a.address,
+    //         a.date_added,
+    //         a.contact_no_1,
+    //         a.contact_no_2,
+    //         CONCAT(a.contact_no_1, " | ", a.contact_no_2) AS contact_no,
+    //         COUNT(b.id) AS loan_count,
+    //         COALESCE(SUM(
+    //             CASE 
+    //                 WHEN b.status = "overdue" THEN COALESCE(p.payment_total, 0)
+    //                 ELSE b.capital_amt
+    //             END
+    //         ), 0) AS total_loan_amount,
+    //         MAX(b.due_date) AS latest_due_date,
+    //         (
+    //             SELECT b2.capital_amt
+    //             FROM tbl_loan b2
+    //             WHERE b2.cl_id = a.id
+    //             AND b2.status = "ongoing"
+    //         ) AS latest_running_balance
+    //     ', FALSE);
+
+    //     $this->db->from('tbl_client as a');
+    //     $this->db->join('tbl_loan as b', 'b.cl_id = a.id', 'left');
+    //     $this->db->join($subquery, 'p.loan_id = b.id', 'left');
+
+    //     if ($history) {
+    //         $this->db->where('a.status', '1');
+    //     } else {
+    //         $this->db->where('a.status', '0');
+    //     }
+
+    //     $this->db->group_by('a.id');
+
+    //     if ($history) {
+    //         $this->db->where('a.status', '1');
+    //     } else {
+    //         $this->db->where('a.status', '0');
+    //     }
+
+    //     if (!empty($searchValue)) {
+    //         $this->db->group_start();
+    //         $this->db->like('a.full_name', $searchValue);
+    //         $this->db->or_like('a.address', $searchValue);
+    //         $this->db->or_like('a.contact_no_1', $searchValue);
+    //         $this->db->or_like('a.contact_no_2', $searchValue);
+    //         $this->db->or_like('a.date_added', $searchValue);
+    //         $this->db->or_like('a.acc_no', $searchValue);
+    //         $this->db->group_end();
+    //     }
+
+    //     $this->db->group_by('a.id');
+
+    //     $this->db->order_by($orderColumn, $orderDir);
+
+    //     $subQuery = clone $this->db;
+    //     $recordsFiltered = $subQuery->get()->num_rows();
+
+    //     $this->db->limit($length, $start);  
+
+    //     $query = $this->db->get();
+    //     $data = $query->result_array();
+
+    //     echo json_encode([
+    //         "draw" => intval($this->input->post('draw')),
+    //         "recordsTotal" => $recordsFiltered,
+    //         "recordsFiltered" => $recordsFiltered,
+    //         "data" => $data
+    //     ]);
+    // }
+
     public function get_client()
     {
-        $start = $this->input->post('start');
-        $length = $this->input->post('length');
-        $searchValue = trim($this->input->post('search')['value']);
-        $history = $this->input->post('history');
+        $start = (int) $this->input->post('start');
+        $length = (int) $this->input->post('length');
+        $searchPost = $this->input->post('search');
+        $searchValue = isset($searchPost['value']) ? trim($searchPost['value']) : '';
+        $history = (int) $this->input->post('history');
 
         $order = $this->input->post('order');
-        $orderColumnIndex = isset($order[0]['column']) ? $order[0]['column'] : 0;
-        $orderDir = isset($order[0]['dir']) ? $order[0]['dir'] : 'DESC';
+        $orderIdx = isset($order[0]['column']) ? (int) $order[0]['column'] : 0;
+        $orderDir = strtoupper($order[0]['dir'] ?? 'DESC');
+        if (!in_array($orderDir, ['ASC', 'DESC']))
+            $orderDir = 'DESC';
 
         $columns = [
             0 => 'a.acc_no',
@@ -39,84 +142,88 @@ class Monitoring_cont extends CI_Controller
             4 => 'loan_count',
             5 => 'latest_running_balance',
             6 => 'a.date_added',
-            7 => 'latest_due_date'
+            7 => 'latest_due_date',
         ];
+        $orderColumn = $columns[$orderIdx] ?? 'a.id';
 
-        $orderColumn = $columns[$orderColumnIndex];
+        $status = $history ? '1' : '0';
 
-        $subquery = '(SELECT loan_id, SUM(amt) AS payment_total FROM tbl_payment GROUP BY loan_id) as p';
+        // --- Total (unfiltered) ---
+        $recordsTotal = $this->db
+            ->where('status', $status)
+            ->count_all_results('tbl_client');
 
+        // --- Filtered count (same WHERE as main, no aggregates) ---
+        $this->db->from('tbl_client as a')->where('a.status', $status);
+        if ($searchValue !== '') {
+            $this->db->group_start()
+                ->like('a.full_name', $searchValue)
+                ->or_like('a.address', $searchValue)
+                ->or_like('a.contact_no_1', $searchValue)
+                ->or_like('a.contact_no_2', $searchValue)
+                ->or_like('a.date_added', $searchValue)
+                ->or_like('a.acc_no', $searchValue)
+                ->group_end();
+        }
+        $recordsFiltered = $this->db->count_all_results();
+
+        // --- Main data query ---
         $this->db->select('
-            a.id,
-            a.acc_no,
-            a.full_name,
-            a.address,
+            a.id, 
+            a.acc_no, 
+            a.full_name, 
+            a.address, 
             a.date_added,
-            a.contact_no_1,
+            a.contact_no_1, 
             a.contact_no_2,
             CONCAT(a.contact_no_1, " | ", a.contact_no_2) AS contact_no,
-            COUNT(b.id) AS loan_count,
+            COUNT(DISTINCT b.id) AS loan_count,
             COALESCE(SUM(
                 CASE 
                     WHEN b.status = "overdue" THEN COALESCE(p.payment_total, 0)
                     ELSE b.capital_amt
                 END
             ), 0) AS total_loan_amount,
-            MAX(b.due_date) AS latest_due_date,
+            MAX(CASE WHEN b.status = "ongoing" THEN b.due_date END) AS latest_due_date,
             (
-                SELECT b2.capital_amt
-                FROM tbl_loan b2
-                WHERE b2.cl_id = a.id
-                AND b2.status = "ongoing"
+                SELECT b2.capital_amt FROM tbl_loan b2
+                WHERE b2.cl_id = a.id AND b2.status = "ongoing"
+                ORDER BY b2.id DESC LIMIT 1
             ) AS latest_running_balance
-        ', FALSE);
+        ', FALSE)
+            ->from('tbl_client as a')
+            ->join('tbl_loan as b', 'b.cl_id = a.id', 'left')
+            ->join(
+                '(SELECT loan_id, SUM(amt) AS payment_total FROM tbl_payment GROUP BY loan_id) as p',
+                'p.loan_id = b.id',
+                'left'
+            )
+            ->where('a.status', $status)
+            ->group_by('a.id')
+            ->order_by($orderColumn, $orderDir, FALSE);
 
-        $this->db->from('tbl_client as a');
-        $this->db->join('tbl_loan as b', 'b.cl_id = a.id', 'left');
-        $this->db->join($subquery, 'p.loan_id = b.id', 'left');
-
-        if ($history) {
-            $this->db->where('a.status', '1');
-        } else {
-            $this->db->where('a.status', '0');
+        if ($searchValue !== '') {
+            $this->db->group_start()
+                ->like('a.full_name', $searchValue)
+                ->or_like('a.address', $searchValue)
+                ->or_like('a.contact_no_1', $searchValue)
+                ->or_like('a.contact_no_2', $searchValue)
+                ->or_like('a.date_added', $searchValue)
+                ->or_like('a.acc_no', $searchValue)
+                ->group_end();
         }
 
-        $this->db->group_by('a.id');
-
-        if ($history) {
-            $this->db->where('a.status', '1');
-        } else {
-            $this->db->where('a.status', '0');
+        if ($length > 0) {
+            $this->db->limit($length, $start);
         }
 
-        if (!empty($searchValue)) {
-            $this->db->group_start();
-            $this->db->like('a.full_name', $searchValue);
-            $this->db->or_like('a.address', $searchValue);
-            $this->db->or_like('a.contact_no_1', $searchValue);
-            $this->db->or_like('a.contact_no_2', $searchValue);
-            $this->db->or_like('a.date_added', $searchValue);
-            $this->db->or_like('a.acc_no', $searchValue);
-            $this->db->group_end();
-        }
-
-        $this->db->group_by('a.id');
-
-        $this->db->order_by($orderColumn, $orderDir);
-
-        $subQuery = clone $this->db;
-        $recordsFiltered = $subQuery->get()->num_rows();
-
-        $this->db->limit($length, $start);
-
-        $query = $this->db->get();
-        $data = $query->result_array();
+        $data = $this->db->get()->result_array();
 
         echo json_encode([
-            "draw" => intval($this->input->post('draw')),
-            "recordsTotal" => $recordsFiltered,
-            "recordsFiltered" => $recordsFiltered,
-            "data" => $data
+            'draw' => (int) $this->input->post('draw'),
+            'recordsTotal' => $recordsTotal,
+            'recordsFiltered' => $recordsFiltered,
+            'data' => $data,
         ]);
     }
 
@@ -506,6 +613,33 @@ class Monitoring_cont extends CI_Controller
             echo json_encode([
                 'status' => 'error',
                 'message' => 'Failed to recover data.'
+            ]);
+        }
+    }
+    public function delete_permanent()
+    {
+        $id = $this->input->post('id');
+        $type = $this->input->post('type');
+
+        $this->db->where('id', $id);
+
+        if ($type === "client") {
+            $deleted = $this->db->delete('tbl_client');
+        } else if ($type === "pull_out") {
+            $deleted = $this->db->delete('tbl_pull_out');
+        } else if ($type === "expenses") {
+            $deleted = $this->db->delete('tbl_expenses');
+        }
+
+        if ($deleted) {
+            echo json_encode([
+                'status' => 'success',
+                'message' => 'Data permanently deleted.'
+            ]);
+        } else {
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'Failed to delete data.'
             ]);
         }
     }
@@ -922,17 +1056,21 @@ class Monitoring_cont extends CI_Controller
         $sheet->getColumnDimension('B')->setWidth(15);
         $sheet->getColumnDimension('C')->setWidth(15);
         $sheet->getColumnDimension('D')->setWidth(15);
+        $sheet->getColumnDimension('E')->setWidth(15);
+        $sheet->getColumnDimension('F')->setWidth(15);
+        $sheet->getColumnDimension('G')->setWidth(15);
 
         $loanData = $this->get_monthly_data($selectedDate);
         $loanDataPayment = $this->get_monthly_data_payments($selectedDate);
         $expensesData = $this->get_monthly_expenses($selectedDate);
+        $pullOutData = $this->get_monthly_pullout($selectedDate);
 
         $formattedDate = date('F Y', strtotime($selectedDate));
 
         $data = [
             [$formattedDate],
-            ["Collection", "Release", "Interest", "Expenses"],
-            ["", "", "", ""]
+            ["Collection", "Release", "Interest", "Expenses", "Pull Out Capital", "Profit Sharing", "Christmas"],
+            ["", "", "", "", "", "", ""]
 
         ];
 
@@ -980,54 +1118,45 @@ class Monitoring_cont extends CI_Controller
             ->getNumberFormat()
             ->setFormatCode('#,##0.00');
 
-        $sheet->mergeCells('A1:D1');
-        $sheet->getStyle('A1:D1' . $excelRow)->getAlignment()
+        $sheet->setCellValue('E' . $excelRow, (float) $pullOutData['total_capital_pullout']);
+        $sheet->getStyle('E' . $excelRow)->getAlignment()
+            ->setHorizontal(Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('E' . $excelRow)
+            ->getNumberFormat()
+            ->setFormatCode('#,##0.00');
+
+        $sheet->setCellValue('F' . $excelRow, (float) $pullOutData['total_profit_share']);
+        $sheet->getStyle('F' . $excelRow)->getAlignment()
+            ->setHorizontal(Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('F' . $excelRow)
+            ->getNumberFormat()
+            ->setFormatCode('#,##0.00');
+
+        $sheet->setCellValue('G' . $excelRow, (float) $pullOutData['total_christmas']);
+        $sheet->getStyle('G' . $excelRow)->getAlignment()
+            ->setHorizontal(Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('G' . $excelRow)
+            ->getNumberFormat()
+            ->setFormatCode('#,##0.00');
+
+        $sheet->mergeCells('A1:G1');
+        $sheet->getStyle('A1:G1' . $excelRow)->getAlignment()
             ->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
-        $sheet->getStyle('A1:D3')->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
+        $sheet->getStyle('A1:G3')->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
 
-        $totalRows = ['A2', 'B2', 'C2', 'D2'];
+        $totalRows = ['A2', 'B2', 'C2', 'D2', 'E2', 'F2', 'G2'];
         foreach ($totalRows as $cell) {
             $sheet->getStyle($cell)->getFont()->setBold(true);
         }
 
-        $dangerCells = ['A3', 'B3', 'C3', 'D3'];
+        $dangerCells = ['A3', 'B3', 'C3', 'D3', 'E3', 'F3', 'G3'];
 
         foreach ($dangerCells as $cell) {
             $sheet->getStyle($cell)->getFont()
                 ->setBold(true)
                 ->getColor()->setARGB(Color::COLOR_RED);
         }
-
-        // $saveFolder = "C:/laragon/www/MONTHLY_REPORT";
-        // if (!is_dir($saveFolder))
-        //     mkdir($saveFolder, 0777, true);
-
-        // $filePath = $saveFolder . "/" . $formattedDate . ".xlsx";
-
-        // if (file_exists($filePath)) {
-        //     // unlink($filePath); // Delete the existing file
-        //     $response = [
-        //         'status' => 'warning',
-        //         'message' => 'Monthly report for ' . $formattedDate . ' has already been generated.',
-        //     ];
-
-        //     echo json_encode($response);
-        //     return;
-        // }
-
-        // $writer = new Xlsx($spreadsheet);
-        // $writer->save($filePath);
-
-        // if ($writer) {
-        //     echo json_encode([
-        //         'status' => 'success'
-        //     ]);
-        // } else {
-        //     echo json_encode([
-        //         'status' => 'error'
-        //     ]);
-        // }
 
         $writer = new Xlsx($spreadsheet);
 
@@ -1073,6 +1202,235 @@ class Monitoring_cont extends CI_Controller
             return "$startMonth $startDay, $startYear - $endMonth $endDay, $endYear";
         }
     }
+    // public function get_weekly_report()
+    // {
+    //     $selectedDate = $this->input->post('date');
+
+    //     $spreadsheet = new Spreadsheet();
+    //     $sheet = $spreadsheet->getActiveSheet();
+
+    //     // Column widths
+    //     $sheet->getColumnDimension('A')->setWidth(15);
+    //     $sheet->getColumnDimension('B')->setWidth(18);
+    //     $sheet->getColumnDimension('C')->setWidth(15);
+    //     $sheet->getColumnDimension('D')->setWidth(15);
+    //     $sheet->getColumnDimension('E')->setWidth(15);
+    //     $sheet->getColumnDimension('F')->setWidth(10);
+    //     $sheet->getColumnDimension('G')->setWidth(17);
+    //     $sheet->getColumnDimension('H')->setWidth(15);
+
+    //     $loanData = $this->get_weekly_data($selectedDate);
+    //     $expData = $this->get_weekly_expenses($selectedDate);
+
+    //     $totalAmount = $loanData['total_amt'];
+    //     $totalCapitalAmount = $loanData['total_capital_amt'];
+    //     $totalExpAmount = $expData['total_exp'];
+
+    //     $weekRange = $this->formatWeekRange($selectedDate);
+
+    //     $data = [
+    //         [$weekRange],
+    //         ["Payment", "", "", $totalAmount],
+    //         ["Excess", "", "", ""],
+    //         ["PAYMENT", "", "", ""],
+    //         ["TOTAL COLLECTION", "", "", ""],
+    //         ["Onhand Last Week", "", "", ""],
+    //         ["", "", "", ""],
+    //         ["Total Cash", "", "", ""],
+    //         ["Release", "", "", "$totalCapitalAmount"],
+    //         ["Operation Exp", "", "", "$totalExpAmount"],
+    //         ["", "", "", ""],
+    //         ["SALARY", "", "", ""],
+    //         ["", "", "", ""],
+    //         ["", "", "", ""],
+    //         ["", "", "", ""],
+    //         ["TOTAL DEDUCTIONS", "", "", ""],
+    //         ["", "", "", ""],
+    //         ["NET CASH ONHAND", "", "", ""],
+    //         ["", "", "", ""],
+    //         ["Capital", "10 % Profit Sharing", "Ticket", "Amount"],
+    //         ["", "", "", ""],
+    //         ["", "", "", ""],
+    //         ["", "", "", ""],
+    //         ["", "", "", ""],
+    //         ["", "", "", ""],
+    //         ["TOTAL PULLOUT", "", "", ""],
+    //         ["ENDING CASH ONHAND", "", "", ""],
+    //     ];
+
+    //     // Write data to sheet
+    //     $rowNumber = 1;
+    //     foreach ($data as $row) {
+    //         $col = 'A';
+    //         foreach ($row as $cell) {
+    //             $sheet->setCellValue($col . $rowNumber, $cell);
+    //             $col++;
+    //         }
+    //         $rowNumber++;
+    //     }
+
+    //     // Apply number formatting to ALL number cells
+    //     $numberCells = [
+    //         'D1',
+    //         'D2',
+    //         'D3',
+    //         'D4',
+    //         'D5',
+    //         'D6',
+    //         'D7',
+    //         'D8',
+    //         'D9',
+    //         'D10',
+    //         'D11',
+    //         'D12',
+    //         'D13',
+    //         'D14',
+    //         'D15',
+    //         'D16',
+    //         'D17',
+    //         'D18',
+    //         'D19',
+    //         'D20',
+    //         'D21',
+    //         'D22',
+    //         'D23',
+    //         'D24',
+    //         'D25',
+    //         'D26',
+    //         'D27'
+    //     ];
+
+    //     foreach ($numberCells as $cell) {
+    //         $sheet->getStyle($cell)->getNumberFormat()
+    //             ->setFormatCode('#,##0.00');
+    //         $sheet->getStyle($cell)->getAlignment()
+    //             ->setHorizontal(Alignment::HORIZONTAL_CENTER);
+    //     }
+
+    //     // Merge cells
+    //     $sheet->mergeCells('A1:D1');
+    //     for ($row = 2; $row <= 16; $row++) {
+    //         $sheet->mergeCells('A' . $row . ':C' . $row);
+    //     }
+    //     $sheet->mergeCells('A17:D17');
+    //     $sheet->mergeCells('A18:C18');
+    //     $sheet->mergeCells('A26:C26');
+    //     $sheet->mergeCells('A27:C27');
+
+    //     // Apply center alignment
+    //     $sheet->getStyle('A1:C19')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+    //     $sheet->getStyle('A20:D25')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+    //     $sheet->getStyle('A26:D27')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+
+    //     // Style for title row
+    //     $sheet->getStyle('A1')->getFont()->setBold(true);
+    //     $sheet->getStyle('A1')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+    //     $sheet->getStyle('A1')->getFill()
+    //         ->setFillType(Fill::FILL_SOLID)
+    //         ->getStartColor()
+    //         ->setRGB('6ECF50');
+
+    //     $sheet->getStyle('A5:D5')->getFill()
+    //         ->setFillType(Fill::FILL_SOLID)
+    //         ->getStartColor()
+    //         ->setRGB('FF66CC');
+
+    //     $dangerCells = [
+    //         'A16',
+    //         'D16'
+    //     ];
+
+    //     foreach ($dangerCells as $cell) {
+    //         $sheet->getStyle($cell)->getFont()
+    //             ->setBold(true)
+    //             ->getColor()->setARGB(Color::COLOR_RED);
+    //     }
+
+    //     $totalRows = ['A2', 'D2', 'A5', 'A6', 'D5', 'A8', 'D8', 'A18', 'D18', 'A20', 'B20', 'C20', 'D20', 'A26', 'A27', 'D26', 'D27'];
+    //     foreach ($totalRows as $cell) {
+    //         $sheet->getStyle($cell)->getFont()->setBold(true);
+    //     }
+
+    //     // Borders - UPDATED ROW NUMBERS
+    //     $sheet->getStyle('A1:D15')->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
+    //     $sheet->getStyle('D16:D16')->getBorders()->getBottom()->setBorderStyle(Border::BORDER_THIN);
+    //     $sheet->getStyle('D18:D18')->getBorders()->getBottom()->setBorderStyle(Border::BORDER_THIN);
+    //     // $sheet->getStyle('D1:D15')->getBorders()->getLeft()->setBorderStyle(Border::BORDER_THIN);
+    //     $sheet->getStyle('A20:D25')->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
+    //     $sheet->getStyle('A26:D26')->getBorders()->getOutline()->setBorderStyle(Border::BORDER_THIN);
+    //     $sheet->getStyle('A27:D27')->getBorders()->getOutline()->setBorderStyle(Border::BORDER_THIN);
+
+
+    //     $lastRow = 4; // Row just before D5
+    //     $sheet->setCellValue('D5', '=SUM(D2:D' . $lastRow . ')');
+
+    //     $sheet->setCellValue('D8', '=SUM(D5,D6)');
+
+    //     $lastRow = 15; // Row just before D16
+    //     $sheet->setCellValue('D16', '=SUM(D9:D' . $lastRow . ')');
+
+    //     $sheet->setCellValue('D18', '=SUM(D15,D16)');
+
+    //     $sheet->setCellValue('D18', '=D8-D16');
+
+    //     $sheet->setCellValue('D21', '=SUM(A21,B21,C21)');
+    //     $sheet->setCellValue('D22', '=SUM(A22,B22,C22)');
+    //     $sheet->setCellValue('D23', '=SUM(A23,B23,C23)');
+    //     $sheet->setCellValue('D24', '=SUM(A24,B24,C24)');
+    //     $sheet->setCellValue('D25', '=SUM(A25,B25,C25)');
+
+    //     $lastRow = 25; // Row just before D26
+    //     $sheet->setCellValue('D26', '=SUM(D21:D' . $lastRow . ')');
+
+    //     $sheet->setCellValue('D27', '=D18-D26');
+
+    //     // $saveFolder = "C:/laragon/www/WEEKLY_REPORT";
+    //     // if (!is_dir($saveFolder))
+    //     //     mkdir($saveFolder, 0777, true);
+
+    //     // $filePath = $saveFolder . "/" . $weekRange . ".xlsx";
+
+    //     // if (file_exists($filePath)) {
+    //     //     $response = [
+    //     //         'status' => 'warning',
+    //     //         'message' => 'Weekly report for ' . $weekRange . ' has already been generated.',
+    //     //     ];
+
+    //     //     echo json_encode($response);
+    //     //     return;
+    //     // }
+
+    //     // $writer = new Xlsx($spreadsheet);
+    //     // $writer->save($filePath);
+
+    //     // if ($writer) {
+    //     //     echo json_encode([
+    //     //         'status' => 'success'
+    //     //     ]);
+    //     // } else {
+    //     //     echo json_encode([
+    //     //         'status' => 'error'
+    //     //     ]);
+    //     // }
+
+    //     $writer = new Xlsx($spreadsheet);
+
+    //     // Clear any previous output
+    //     if (ob_get_length())
+    //         ob_clean();
+
+    //     // Set download headers - this triggers browser's Save As dialog
+    //     header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    //     header('Content-Disposition: attachment;filename="Weekly_Report_' . $weekRange . '.xlsx"');
+    //     header('Cache-Control: max-age=0');
+    //     header('Pragma: no-cache');
+    //     header('Expires: 0');
+
+    //     // Save directly to browser - user gets Save As dialog
+    //     $writer->save('php://output');
+    //     // NO JSON response! This sends the Excel file directly.
+    //     exit;
+    // }
     public function get_weekly_report()
     {
         $selectedDate = $this->input->post('date');
@@ -1100,33 +1458,38 @@ class Monitoring_cont extends CI_Controller
         $weekRange = $this->formatWeekRange($selectedDate);
 
         $data = [
-            [$weekRange],
-            ["Payment", "", "", $totalAmount],
-            ["Excess", "", "", ""],
-            ["PAYMENT", "", "", ""],
-            ["TOTAL COLLECTION", "", "", ""],
-            ["Onhand Last Week", "", "", ""],
-            ["", "", "", ""],
-            ["Total Cash", "", "", ""],
-            ["Release", "", "", "$totalCapitalAmount"],
-            ["Operation Exp", "", "", "$totalExpAmount"],
-            ["", "", "", ""],
-            ["SALARY", "", "", ""],
-            ["", "", "", ""],
-            ["", "", "", ""],
-            ["", "", "", ""],
-            ["TOTAL DEDUCTIONS", "", "", ""],
-            ["", "", "", ""],
-            ["NET CASH ONHAND", "", "", ""],
-            ["", "", "", ""],
-            ["Capital", "10 % Profit Sharing", "Ticket", "Amount"],
-            ["", "", "", ""],
-            ["", "", "", ""],
-            ["", "", "", ""],
-            ["", "", "", ""],
-            ["", "", "", ""],
-            ["TOTAL PULLOUT", "", "", ""],
-            ["ENDING CASH ONHAND", "", "", ""],
+            [$weekRange],                                  // 1
+            ["Payment", "", "", $totalAmount],             // 2
+            ["", "", "", ""],                              // 3  <-- NEW
+            ["", "", "", ""],                              // 4  <-- NEW
+            ["", "", "", ""],                              // 5  <-- NEW
+            ["", "", "", ""],                              // 6  <-- NEW
+            ["", "", "", ""],                              // 7  <-- NEW
+            ["Excess", "", "", ""],                        // 8
+            ["PAYMENT", "", "", ""],                       // 9
+            ["TOTAL COLLECTION", "", "", ""],              // 10
+            ["Onhand Last Week", "", "", ""],              // 11
+            ["", "", "", ""],                              // 12
+            ["Total Cash", "", "", ""],                    // 13
+            ["Release", "", "", "$totalCapitalAmount"],    // 14
+            ["Operation Exp", "", "", "$totalExpAmount"],  // 15
+            ["", "", "", ""],                              // 16
+            ["SALARY", "", "", ""],                        // 17
+            ["", "", "", ""],                              // 18
+            ["", "", "", ""],                              // 19
+            ["", "", "", ""],                              // 20
+            ["TOTAL DEDUCTIONS", "", "", ""],              // 21
+            ["", "", "", ""],                              // 22
+            ["NET CASH ONHAND", "", "", ""],               // 23
+            ["", "", "", ""],                              // 24
+            ["Capital", "10 % Profit Sharing", "Ticket", "Amount"], // 25
+            ["", "", "", ""],                              // 26
+            ["", "", "", ""],                              // 27
+            ["", "", "", ""],                              // 28
+            ["", "", "", ""],                              // 29
+            ["", "", "", ""],                              // 30
+            ["TOTAL PULLOUT", "", "", ""],                 // 31
+            ["ENDING CASH ONHAND", "", "", ""],            // 32
         ];
 
         // Write data to sheet
@@ -1140,36 +1503,11 @@ class Monitoring_cont extends CI_Controller
             $rowNumber++;
         }
 
-        // Apply number formatting to ALL number cells
-        $numberCells = [
-            'D1',
-            'D2',
-            'D3',
-            'D4',
-            'D5',
-            'D6',
-            'D7',
-            'D8',
-            'D9',
-            'D10',
-            'D11',
-            'D12',
-            'D13',
-            'D14',
-            'D15',
-            'D16',
-            'D17',
-            'D18',
-            'D19',
-            'D20',
-            'D21',
-            'D22',
-            'D23',
-            'D24',
-            'D25',
-            'D26',
-            'D27'
-        ];
+        // Apply number formatting to ALL number cells (rows 1..32 column D)
+        $numberCells = [];
+        for ($r = 1; $r <= 32; $r++) {
+            $numberCells[] = 'D' . $r;
+        }
 
         foreach ($numberCells as $cell) {
             $sheet->getStyle($cell)->getNumberFormat()
@@ -1180,18 +1518,18 @@ class Monitoring_cont extends CI_Controller
 
         // Merge cells
         $sheet->mergeCells('A1:D1');
-        for ($row = 2; $row <= 16; $row++) {
+        for ($row = 2; $row <= 21; $row++) {
             $sheet->mergeCells('A' . $row . ':C' . $row);
         }
-        $sheet->mergeCells('A17:D17');
-        $sheet->mergeCells('A18:C18');
-        $sheet->mergeCells('A26:C26');
-        $sheet->mergeCells('A27:C27');
+        $sheet->mergeCells('A22:D22');
+        $sheet->mergeCells('A23:C23');
+        $sheet->mergeCells('A31:C31');
+        $sheet->mergeCells('A32:C32');
 
         // Apply center alignment
-        $sheet->getStyle('A1:C19')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
-        $sheet->getStyle('A20:D25')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
-        $sheet->getStyle('A26:D27')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('A1:C24')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('A25:D30')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('A31:D32')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
         // Style for title row
         $sheet->getStyle('A1')->getFont()->setBold(true);
@@ -1201,14 +1539,14 @@ class Monitoring_cont extends CI_Controller
             ->getStartColor()
             ->setRGB('6ECF50');
 
-        $sheet->getStyle('A5:D5')->getFill()
+        $sheet->getStyle('A10:D10')->getFill()
             ->setFillType(Fill::FILL_SOLID)
             ->getStartColor()
             ->setRGB('FF66CC');
 
         $dangerCells = [
-            'A16',
-            'D16'
+            'A21',
+            'D21'
         ];
 
         foreach ($dangerCells as $cell) {
@@ -1217,89 +1555,75 @@ class Monitoring_cont extends CI_Controller
                 ->getColor()->setARGB(Color::COLOR_RED);
         }
 
-        $totalRows = ['A2', 'D2', 'A5', 'A6', 'D5', 'A8', 'D8', 'A18', 'D18', 'A20', 'B20', 'C20', 'D20', 'A26', 'A27', 'D26', 'D27'];
+        $totalRows = [
+            'A2',
+            'D2',
+            'A10',
+            'A11',
+            'D10',
+            'A13',
+            'D13',
+            'A23',
+            'D23',
+            'A25',
+            'B25',
+            'C25',
+            'D25',
+            'A31',
+            'A32',
+            'D31',
+            'D32'
+        ];
         foreach ($totalRows as $cell) {
             $sheet->getStyle($cell)->getFont()->setBold(true);
         }
 
         // Borders - UPDATED ROW NUMBERS
-        $sheet->getStyle('A1:D15')->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
-        $sheet->getStyle('D16:D16')->getBorders()->getBottom()->setBorderStyle(Border::BORDER_THIN);
-        $sheet->getStyle('D18:D18')->getBorders()->getBottom()->setBorderStyle(Border::BORDER_THIN);
-        // $sheet->getStyle('D1:D15')->getBorders()->getLeft()->setBorderStyle(Border::BORDER_THIN);
-        $sheet->getStyle('A20:D25')->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
-        $sheet->getStyle('A26:D26')->getBorders()->getOutline()->setBorderStyle(Border::BORDER_THIN);
-        $sheet->getStyle('A27:D27')->getBorders()->getOutline()->setBorderStyle(Border::BORDER_THIN);
+        $sheet->getStyle('A1:D20')->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
+        $sheet->getStyle('D21:D21')->getBorders()->getBottom()->setBorderStyle(Border::BORDER_THIN);
+        $sheet->getStyle('D23:D23')->getBorders()->getBottom()->setBorderStyle(Border::BORDER_THIN);
+        $sheet->getStyle('A25:D30')->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
+        $sheet->getStyle('A31:D31')->getBorders()->getOutline()->setBorderStyle(Border::BORDER_THIN);
+        $sheet->getStyle('A32:D32')->getBorders()->getOutline()->setBorderStyle(Border::BORDER_THIN);
 
+        // ---- Formulas (coordinates shifted +5) ----
+        // TOTAL COLLECTION (row 10) = sum of Payment..row before it (D2:D9)
+        $sheet->setCellValue('D10', '=SUM(D2:D9)');
 
-        $lastRow = 4; // Row just before D5
-        $sheet->setCellValue('D5', '=SUM(D2:D' . $lastRow . ')');
+        // Total Cash (row 13) = TOTAL COLLECTION + Onhand Last Week
+        $sheet->setCellValue('D13', '=SUM(D10,D11)');
 
-        $sheet->setCellValue('D8', '=SUM(D5,D6)');
+        // TOTAL DEDUCTIONS (row 21) = sum of D14..D20 (Release + Operation Exp + Salary area)
+        $sheet->setCellValue('D21', '=SUM(D14:D20)');
 
-        $lastRow = 15; // Row just before D16
-        $sheet->setCellValue('D16', '=SUM(D9:D' . $lastRow . ')');
+        // NET CASH ONHAND (row 23) = Total Cash - Total Deductions
+        $sheet->setCellValue('D23', '=D13-D21');
 
-        $sheet->setCellValue('D18', '=SUM(D15,D16)');
+        // Pullout rows 26..30 = sum of A,B,C per row
+        $sheet->setCellValue('D26', '=SUM(A26,B26,C26)');
+        $sheet->setCellValue('D27', '=SUM(A27,B27,C27)');
+        $sheet->setCellValue('D28', '=SUM(A28,B28,C28)');
+        $sheet->setCellValue('D29', '=SUM(A29,B29,C29)');
+        $sheet->setCellValue('D30', '=SUM(A30,B30,C30)');
 
-        $sheet->setCellValue('D18', '=D8-D16');
+        // TOTAL PULLOUT (row 31)
+        $sheet->setCellValue('D31', '=SUM(D26:D30)');
 
-        $sheet->setCellValue('D21', '=SUM(A21,B21,C21)');
-        $sheet->setCellValue('D22', '=SUM(A22,B22,C22)');
-        $sheet->setCellValue('D23', '=SUM(A23,B23,C23)');
-        $sheet->setCellValue('D24', '=SUM(A24,B24,C24)');
-        $sheet->setCellValue('D25', '=SUM(A25,B25,C25)');
-
-        $lastRow = 25; // Row just before D26
-        $sheet->setCellValue('D26', '=SUM(D21:D' . $lastRow . ')');
-
-        $sheet->setCellValue('D27', '=D18-D26');
-
-        // $saveFolder = "C:/laragon/www/WEEKLY_REPORT";
-        // if (!is_dir($saveFolder))
-        //     mkdir($saveFolder, 0777, true);
-
-        // $filePath = $saveFolder . "/" . $weekRange . ".xlsx";
-
-        // if (file_exists($filePath)) {
-        //     $response = [
-        //         'status' => 'warning',
-        //         'message' => 'Weekly report for ' . $weekRange . ' has already been generated.',
-        //     ];
-
-        //     echo json_encode($response);
-        //     return;
-        // }
-
-        // $writer = new Xlsx($spreadsheet);
-        // $writer->save($filePath);
-
-        // if ($writer) {
-        //     echo json_encode([
-        //         'status' => 'success'
-        //     ]);
-        // } else {
-        //     echo json_encode([
-        //         'status' => 'error'
-        //     ]);
-        // }
+        // ENDING CASH ONHAND (row 32)
+        $sheet->setCellValue('D32', '=D23-D31');
 
         $writer = new Xlsx($spreadsheet);
 
-        // Clear any previous output
         if (ob_get_length())
             ob_clean();
 
-        // Set download headers - this triggers browser's Save As dialog
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment;filename="Weekly_Report_' . $weekRange . '.xlsx"');
         header('Cache-Control: max-age=0');
         header('Pragma: no-cache');
         header('Expires: 0');
 
-        // Save directly to browser - user gets Save As dialog
         $writer->save('php://output');
-        // NO JSON response! This sends the Excel file directly.
         exit;
     }
     private function get_daily_data($selectedDate)
@@ -1488,97 +1812,26 @@ class Monitoring_cont extends CI_Controller
 
         return $this->db->get()->row_array();
     }
-    //     public function get_bulk_payment()
-//     {
-//         $date = $this->input->post('date');
 
-    //         // First, get all loans starting on the selected date
-//         $this->db->select('a.id as loan_id, a.start_date, a.due_date, a.total_amt, b.id as client_id, b.full_name, b.acc_no');
-//         $this->db->from('tbl_loan as a');
-//         $this->db->join('tbl_client as b', 'b.id = a.cl_id');
-//         $this->db->where('a.start_date', $date);
-//         $this->db->where('a.status', 'ongoing');
-//         $this->db->where('b.status !=', '1');
-//         $loans_query = $this->db->get();
-//         $loans = $loans_query->result_array();
+    private function get_monthly_pullout($selectedDate)
+    {
+        $startMonth = date('Y-m-01', strtotime($selectedDate));
+        $endMonth = date('Y-m-t', strtotime($selectedDate));
 
-    //         $clients = [];
-//         $all_dates = [];
+        $this->db->select('
+            SUM(pull_out_capital) as total_capital_pullout,
+            SUM(profit_share) as total_profit_share,
+            SUM(christmas) as total_christmas,
+        ');
 
-    //         foreach ($loans as $loan) {
-//             $client_id = $loan['client_id'];
-//             $loan_id = $loan['loan_id'];
-//             $total_loan_amount = $loan['total_amt'];
-//             $start_date = $loan['start_date'];
-//             $due_date = $loan['due_date'];
+        $this->db->from('tbl_pull_out');
 
-    //             // Initialize client if not exists
-//             if (!isset($clients[$client_id])) {
-//                 $clients[$client_id] = [
-//                     'acc_no' => $loan['acc_no'],
-//                     'full_name' => $loan['full_name'],
-//                     'start_date' => $start_date,
-//                     'due_date' => $due_date,
-//                     'loan_id' => $loan_id,
-//                     'client_id' => $client_id,
-//                     'total_loan_amount' => floatval($total_loan_amount),
-//                     'total_paid' => 0,
-//                     'running_balance' => floatval($total_loan_amount),
-//                     'payments' => []
-//                 ];
+        $this->db->where('date_added >=', $startMonth);
+        $this->db->where('date_added <=', $endMonth);
+        $this->db->where('status !=', '1');
 
-    //                 // Generate date range (start_date +1 to due_date)
-//                 $start = new DateTime($start_date);
-//                 $start->modify('+1 day');
-//                 $due = new DateTime($due_date);
-
-    //                 $current_date = clone $start;
-//                 while ($current_date <= $due) {
-//                     $date_str = $current_date->format('Y-m-d');
-//                     $clients[$client_id]['payments'][$date_str] = 0;
-//                     $all_dates[$date_str] = $date_str;
-//                     $current_date->modify('+1 day');
-//                 }
-//             }
-
-    //             // Get payments for this loan WITHIN the date range (start_date+1 to due_date)
-//             $this->db->select('payment_for, amt');
-//             $this->db->from('tbl_payment');
-//             $this->db->where('loan_id', $loan_id);
-
-    //             // Add date range condition: payment_for BETWEEN start_date+1 AND due_date
-//             $range_start = date('Y-m-d', strtotime($start_date . ' +1 day'));
-//             $this->db->where("payment_for >=", $range_start);
-//             $this->db->where("payment_for <=", $due_date);
-
-    //             $payments_query = $this->db->get();
-//             $payments = $payments_query->result_array();
-
-    //             // Add payments to client's payment array
-//             foreach ($payments as $payment) {
-//                 $payment_date = $payment['payment_for'];
-//                 $amount = floatval($payment['amt']);
-
-    //                 if ($payment_date && $amount !== null && isset($clients[$client_id]['payments'][$payment_date])) {
-//                     $clients[$client_id]['payments'][$payment_date] += $amount;
-//                     $clients[$client_id]['total_paid'] += $amount;
-//                     $clients[$client_id]['running_balance'] -= $amount;
-//                 }
-//             }
-//         }
-// +
-//         // Sort dates
-//         ksort($all_dates);
-
-    //         // Prepare response
-//         $response = [
-//             'data' => array_values($clients),
-//             'date_columns' => array_values($all_dates)
-//         ];
-
-    //         echo json_encode($response);
-//     }
-
+        return $this->db->get()->row_array();
+    }
     public function get_bulk_payment()
     {
         $date = $this->input->post('date');
@@ -1625,138 +1878,6 @@ class Monitoring_cont extends CI_Controller
 
         echo json_encode($response);
     }
-
-    // public function save_bulk_payments()
-    // {
-    //     // Get JSON data
-    //     $json_data = file_get_contents('php://input');
-    //     $data = json_decode($json_data, true);
-
-    //     $selected_date = $data['selected_date'] ?? null;
-    //     $payments = $data['payments'] ?? [];
-    //     $updated_balances = $data['updated_balances'] ?? []; // Get updated balances from frontend
-
-    //     if (empty($selected_date) || empty($payments)) {
-    //         echo json_encode(['success' => false, 'message' => 'No data to save.']);
-    //         return;
-    //     }
-
-    //     $success_count = 0;
-    //     $error_count = 0;
-    //     $completed_loans = [];
-    //     $errors = [];
-
-    //     // Start transaction for data consistency
-    //     $this->db->trans_start();
-
-    //     foreach ($payments as $payment) {
-    //         $client_id = $payment['client_id'] ?? null;
-    //         $loan_id = $payment['loan_id'] ?? null;
-    //         $date = $payment['date'] ?? null;
-    //         $amount = $payment['amount'] ?? 0;
-
-    //         if (!$client_id || !$loan_id || !$date || $amount <= 0) {
-    //             $error_count++;
-    //             continue;
-    //         }
-
-    //         // Check if payment already exists for this date and loan
-    //         $this->db->where('loan_id', $loan_id);
-    //         $this->db->where('payment_for', $date);
-    //         $existing = $this->db->get('tbl_payment')->row();
-
-    //         if ($existing) {
-    //             // Update existing payment
-    //             $this->db->where('id', $existing->id);
-    //             $update_data = [
-    //                 'amt' => $amount
-    //             ];
-
-    //             if ($this->db->update('tbl_payment', $update_data)) {
-    //                 $success_count++;
-    //             } else {
-    //                 $error_count++;
-    //                 $errors[] = "Failed to update payment for client $client_id on $date";
-    //             }
-    //         } else {
-    //             // Insert new payment
-    //             $insert_data = [
-    //                 'loan_id' => $loan_id,
-    //                 'payment_for' => $date,
-    //                 'amt' => $amount
-    //             ];
-
-    //             if ($this->db->insert('tbl_payment', $insert_data)) {
-    //                 $success_count++;
-    //             } else {
-    //                 $error_count++;
-    //                 $errors[] = "Failed to insert payment for client $client_id on $date";
-    //             }
-    //         }
-    //     }
-
-    //     // Process updated balances to mark loans as completed if balance is 0
-    //     foreach ($updated_balances as $balance) {
-    //         $loan_id = $balance['loan_id'] ?? null;
-    //         $running_balance = $balance['running_balance'] ?? null;
-
-    //         if ($loan_id && $running_balance !== null) {
-
-    //             // Check if running balance is 0 or less (fully paid)
-    //             if ($running_balance <= 0) {
-    //                 // Get the last payment date for this loan
-    //                 $this->db->select('MAX(payment_for) as last_payment_date');
-    //                 $this->db->from('tbl_payment');
-    //                 $this->db->where('loan_id', $loan_id);
-    //                 $last_payment_query = $this->db->get();
-    //                 $last_payment = $last_payment_query->row();
-
-    //                 $complete_date = $last_payment->last_payment_date ?? date('Y-m-d');
-
-    //                 // Update loan status to 'completed'
-    //                 $this->db->where('id', $loan_id);
-    //                 $loan_update = $this->db->update('tbl_loan', [
-    //                     'status' => 'completed',
-    //                     'complete_date' => $complete_date
-    //                 ]);
-
-    //                 if ($loan_update) {
-    //                     $completed_loans[] = [
-    //                         'loan_id' => $loan_id,
-    //                         'complete_date' => $complete_date
-    //                     ];
-    //                 }
-    //             }
-    //         }
-    //     }
-
-    //     $this->db->trans_complete();
-
-    //     if ($this->db->trans_status() === FALSE) {
-    //         $this->db->trans_rollback();
-    //         echo json_encode([
-    //             'success' => false,
-    //             'message' => 'Transaction failed. No payments were saved.'
-    //         ]);
-    //     } else {
-    //         $response = [
-    //             'success' => true,
-    //             'message' => "Successfully saved $success_count payments. Failed: $error_count",
-    //             'saved_count' => $success_count,
-    //             'failed_count' => $error_count,
-    //             'errors' => $errors
-    //         ];
-
-    //         // Add completed loans info if any
-    //         if (!empty($completed_loans)) {
-    //             $response['completed_loans'] = $completed_loans;
-    //             $response['completed_count'] = count($completed_loans);
-    //             $response['message'] .= " " . count($completed_loans) . " loan(s) marked as completed.";
-    //         }
-
-    //         echo json_encode($response);
-    //     }
-    // }
 
     public function save_bulk_payments()
     {
