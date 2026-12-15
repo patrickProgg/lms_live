@@ -474,7 +474,7 @@
                                     </button>
                                 </div>
                                 <!-- Hidden list of overdue clients -->
-                                   <div id="overdueList" style="display: none;">
+                                <div id="overdueList" style="display: none;">
                                     <?php if (!empty($overdue_clients)): ?>
                                         <?php
                                         $names = array_column($overdue_clients, 'full_name');

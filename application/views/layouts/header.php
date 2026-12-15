@@ -1048,11 +1048,12 @@
 
         function getSeasonalPreviewMode() {
             const preview = new URLSearchParams(window.location.search).get('seasonal_preview');
-            return ['halloween', 'christmas', 'newyear'].includes(preview) ? preview : null;
+            return ['none', 'halloween', 'christmas', 'newyear'].includes(preview) ? preview : null;
         }
 
         function getSeasonalPreviewDate(now) {
             const preview = getSeasonalPreviewMode();
+            if (preview === 'none') return new Date(now.getFullYear(), 1, 1);
             if (preview === 'halloween') return new Date(now.getFullYear(), 9, 17);
             if (preview === 'christmas') return new Date(now.getFullYear(), 11, 1);
             if (preview === 'newyear') return new Date(now.getFullYear(), 11, 26);
@@ -1131,12 +1132,14 @@
             if (!snow || !text || !toggle || !cursorDust || !cursorTrail) return;
 
             toggle.checked = enabled;
-            snow.style.display = enabled ? 'block' : 'none';
-            cursorDust.style.display = enabled ? 'block' : 'none';
-            cursorTrail.style.display = enabled ? 'block' : 'none';
+            const hasSeasonalEffects = currentSeasonalMode !== 'none';
+            snow.style.display = enabled && hasSeasonalEffects ? 'block' : 'none';
+            cursorDust.style.display = enabled && hasSeasonalEffects ? 'block' : 'none';
+            cursorTrail.style.display = enabled || !hasSeasonalEffects ? 'block' : 'none';
             applyChristmasButtonEffects(enabled);
 
-            text.textContent = !enabled ? 'Effects: OFF'
+            text.textContent = !hasSeasonalEffects ? 'Cursor Trail: ON'
+                : !enabled ? 'Effects: OFF'
                 : currentSeasonalMode === 'halloween' ? 'Ghosts: ON'
                     : currentSeasonalMode === 'christmas' ? 'Snow: ON'
                         : currentSeasonalMode === 'newyear' ? 'Confetti: ON' : 'Effects: ON';
@@ -1156,7 +1159,7 @@
             updateSeasonalMode(getSeasonalPreviewDate(now));
 
             const override = getSeasonalOverride();
-            const enabled = preview
+            const enabled = preview && currentSeasonalMode !== 'none'
                 ? true
                 : currentSeasonalMode !== 'none' && override !== false;
             setSeasonalEffectsEnabled(enabled, false);
@@ -1400,6 +1403,8 @@
 
         // Create particle
         function createCursorParticle(x, y) {
+
+            if (currentSeasonalMode === 'none') return;
 
             const particle = document.createElement('span');
 
