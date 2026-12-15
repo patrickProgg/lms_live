@@ -96,7 +96,7 @@
                             <th style="width:100px; text-align:center">ACC NO</th>
                             <th>FULL NAME</th>
                             <th>ADDRESS</th>
-                            <th style="width:110px">CONTACT NO</th>
+                            <!-- <th style="width:110px">CONTACT NO</th> -->
                             <th style="width:30px">COUNT</th>
                             <th style="width:100px">ACTIVE LOAN</th>
                             <th style="width:110px">CLIENT SINCE</th>
@@ -1158,17 +1158,17 @@
                     return data.replace(/\b\w/g, char => char.toUpperCase());
                 }
             },
-            {
-                data: 'contact_no',
-                render: function (data) {
+            // {
+            //     data: 'contact_no',
+            //     render: function (data) {
 
-                    let numbers = data.split('|')
-                        .map(n => n.trim())
-                        .filter(n => n !== '');
+            //         let numbers = data.split('|')
+            //             .map(n => n.trim())
+            //             .filter(n => n !== '');
 
-                    return numbers.length > 0 ? numbers.join(' | ') : '';
-                }
-            },
+            //         return numbers.length > 0 ? numbers.join(' | ') : '';
+            //     }
+            // },
             { data: 'loan_count', class: 'text-center' },
             {
                 data: 'latest_running_balance', class: 'text-end',
