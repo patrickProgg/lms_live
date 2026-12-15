@@ -176,7 +176,9 @@
 </style>
 <div id="seasonal-banner" class="seasonal-banner mt-3" role="status" aria-live="polite" hidden>
     <div class="seasonal-banner-copy">
-        <span id="seasonal-banner-icon" class="seasonal-banner-icon" aria-hidden="true"></span>
+        <div id="seasonal-banner-icon" class="seasonal-banner-icon" aria-hidden="true">
+            <img id="seasonal-banner-image" alt="">
+        </div>
         <div>
             <span id="seasonal-banner-title" class="seasonal-banner-title"></span>
             <span id="seasonal-banner-date" class="seasonal-banner-date"></span>
@@ -372,7 +374,7 @@
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
                     <h3 class="card-title mb-0" style="display: flex; align-items: center; gap: 10px;">
-                        <span class="seasonal-readable-heading">💰 Daily</span>
+                        <span class="seasonal-readable-heading">Daily</span>
                         <div style="display: flex; gap: 5px;">
 
                             <select id="dailyTypeSelect" class="form-control-sm border-info"
@@ -533,7 +535,7 @@
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
                     <h3 class="card-title mb-0">
-                        <span class="mr-2 seasonal-readable-heading">📊 Yearly</span>
+                        <span class="mr-2 seasonal-readable-heading">Yearly</span>
                         <select id="dataTypeSelect" class="form-control-sm border-info"
                             style="width: 120px; display: inline-block; height: 28px; color: #444242; border-radius: 6px;">
                             <option value="payments">Payments</option>
@@ -557,7 +559,7 @@
                     <div class="col-md-4">
                         <div class="card bg-light">
                             <div class="card-body">
-                                <h5 class="card-title text-center mb-4">💰 Year
+                                <h5 class="card-title text-center mb-4">Year
                                     <?php echo $current_year; ?> Summary
                                 </h5>
 
@@ -649,7 +651,7 @@
         <div class="card">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h3 class="card-title mb-0 seasonal-readable-heading">🏆 Top Good Clients</h3>
+                    <h3 class="card-title mb-0 seasonal-readable-heading">Top Good Clients</h3>
                     <!-- <span class="badge badge-danger" style="color: #444242;">Least Overduess</span> -->
                 </div>
             </div>
@@ -661,7 +663,7 @@
                     <div class="col-md-4">
                         <div class="card bg-light">
                             <div class="card-body">
-                                <h5 class="card-title text-center mb-3">📊 Performance Metrics</h5>
+                                <h5 class="card-title text-center mb-3">Performance Metrics</h5>
 
                                 <div class="list-group">
                                     <?php if (!empty($good_payors)): ?>
@@ -972,7 +974,7 @@
             const minMonthName = months[minMonthIndex];
 
             // Update summary card
-            $('.card-title.text-center').text('💰 Year ' + year + ' Summary');
+            $('.card-title.text-center').text('Year ' + year + ' Summary');
             $('.total-collection').text('₱ ' + Number(total).toLocaleString('en-US', {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
@@ -1177,11 +1179,11 @@
                                     size: 12,
                                     weight: 'bold'
                                 },
-                                callback: function (value, index) {
-                                    const rank = index + 1;
-                                    const rankIcon = rank === 1 ? '🥇 ' : rank === 2 ? '🥈 ' : rank === 3 ? '🥉 ' : '';
-                                    return rankIcon + this.getLabelForValue(value);
-                                }
+                                // callback: function (value, index) {
+                                //     const rank = index + 1;
+                                //     const rankIcon = rank === 1 ? '🥇 ' : rank === 2 ? '🥈 ' : rank === 3 ? '🥉 ' : '';
+                                //     return rankIcon + this.getLabelForValue(value);
+                                // }
                             }
                         }
                     },

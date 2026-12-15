@@ -439,7 +439,21 @@
 
         .seasonal-banner[hidden] { display: none !important; }
         .seasonal-banner-copy { display: flex; align-items: center; gap: 14px; }
-        .seasonal-banner-icon { font-size: 30px; line-height: 1; }
+        .seasonal-banner-icon {
+            width: 54px;
+            height: 54px;
+            flex: 0 0 54px;
+            overflow: hidden;
+            border-radius: 50%;
+        }
+        .seasonal-banner-icon img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* filter: blur(1.5px); */
+            transform: scale(1.08);
+        }
         .seasonal-banner-title { display: block; font-weight: 700; font-size: 16px; }
         .seasonal-banner-date { display: block; opacity: .88; font-size: 12px; margin-top: 2px; }
         .seasonal-banner-countdown { font-size: 12px; font-weight: 600; text-align: right; }
@@ -901,6 +915,58 @@
             stroke-width: 2.8px !important;
             stroke: rgba(255, 255, 255, 1) !important;
         }
+
+        #main-navbar {
+            height: 50px;
+            min-height: 50px;
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+
+        #main-navbar > *,
+        #main-navbar .navbar-nav,
+        #main-navbar .nav-item,
+        #main-navbar .nav-link {
+            flex-shrink: 0;
+        }
+
+        #main-navbar .navbar-nav {
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+
+        #main-navbar .nav-link {
+            white-space: nowrap;
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+
+        #main-navbar .nav-link i {
+            flex: 0 0 auto;
+            line-height: 1;
+        }
+
+        @media (max-width: 1200px) {
+            #main-navbar .navbar-brand {
+                margin-left: 16px !important;
+            }
+
+            #main-navbar .navbar-nav[style*="margin-right"] {
+                margin-right: 16px !important;
+            }
+        }
+
+        @media (max-width: 1050px) {
+            #main-navbar .menu-label,
+            #main-navbar #snow-text {
+                display: none;
+            }
+
+            #main-navbar .navbar-nav[style*="column-gap"] {
+                column-gap: 8px !important;
+            }
+        }
     </style>
 
 </head>
@@ -913,7 +979,7 @@
     <canvas id="cursor-trail"></canvas>
 
     <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm px-0" style="height: 50px; background-size: cover; background-position: center; background-repeat: no-repeat; background-image: linear-gradient(rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.7)), url('<?php echo base_url("assets/images/blue.png"); ?>'); width: 100%; position:
+    <nav id="main-navbar" class="navbar navbar-expand-lg navbar-dark shadow-sm px-0" style="height: 50px; background-size: cover; background-position: center; background-repeat: no-repeat; background-image: linear-gradient(rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.7)), url('<?php echo base_url("assets/images/blue.png"); ?>'); width: 100%; position:
         fixed; top: 0; width: 100%; z-index: 1050; padding:0">
         <!-- <nav class="navbar navbar-expand-lg navbar-dark shadow-sm px-0"
         style="height: 50px; background-color: #87CEEB; width: 100%; position: fixed; top: 0; z-index: 1050; padding: 0"> -->
@@ -1103,7 +1169,8 @@
             const today = new Date(date.getFullYear(), date.getMonth(), date.getDate());
             const daysRemaining = Math.max(0, Math.ceil((target - today) / 86400000));
 
-            document.getElementById('seasonal-banner-icon').textContent = isHalloween ? '👻' : isChristmas ? '🎄' : '🎉';
+            const seasonImage = isHalloween ? 'halloween_icon.jpeg' : isChristmas ? 'christmas_icon.jpeg' : 'newyear_icon.jpeg';
+            document.getElementById('seasonal-banner-image').src = '<?= base_url('assets/images/'); ?>' + seasonImage;
             document.getElementById('seasonal-banner-title').textContent = isHalloween
                 ? 'Spooky season is here'
                 : isChristmas ? 'Christmas Season' : 'New Year Season';
