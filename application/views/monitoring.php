@@ -1501,7 +1501,7 @@
         });
 
         // Handle dropdown item selection
-        // $(document).off('click', '#header_date_arr .dropdown-item', function (e) {
+        // $(document).on('click', '#header_date_arr .dropdown-item', function (e) {
         //     e.preventDefault();
 
         //     let loanId = $(this).data('id');
@@ -1827,6 +1827,8 @@
 
     function updateTotals(response, loanId, totalPayment, firstStatus) {
 
+        console.log(firstStatus);
+
         const lastPaymentFor = response[response.length - 1].payment_for;
 
         $('#total_payment').text(Number(totalPayment).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
@@ -2079,8 +2081,9 @@
                             timerProgressBar: true,
 
                         });
+                        client_table.ajax.reload();
                         $('#addNewLoan').show();
-                        openViewModal(cl_id, fullname, address, acc_no)
+                        openViewModal(cl_id, fullname, address, acc_no);
                         $('#addLoanSameClient').modal('hide');
                     }
 
@@ -3190,7 +3193,6 @@
         varianceModal.classList.remove('modal-dimmed');
     });
 
-    // When modal is closed, reset the dropdown
     $('#viewLoaner').on('hidden.bs.modal', function () {
         // Clear the dropdown menu
         $('#header_date_arr').empty();
