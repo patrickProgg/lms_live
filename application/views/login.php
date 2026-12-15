@@ -22,11 +22,10 @@
     }
 
     body {
-        /* background: linear-gradient(90deg, #C7C5F4, #776BCC); */
-        background-image: url('<?= base_url('assets/images/db.jpg'); ?>');
+        background-image: linear-gradient(135deg, rgba(22, 35, 67, .58), rgba(37, 63, 105, .24)), url('<?= base_url('assets/images/bg.jpeg'); ?>');
         background-size: cover;
         background-position: center;
-
+        transition: background-image .5s ease;
     }
 
     ::-webkit-scrollbar {
@@ -241,7 +240,7 @@
         width: 400px;
         padding: 35px;
         border-radius: 16px;
-        background: rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.82);
         backdrop-filter: blur(10px);
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
         text-align: center;
@@ -250,7 +249,7 @@
     }
 
     .login-title {
-        color: white;
+        color: #25365f;
         font-size: 22px;
         font-weight: bold;
         margin-bottom: 25px;
@@ -316,6 +315,151 @@
         margin-top: 30px;
         text-align: center;
     }
+
+    #snow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 9999;
+        display: none;
+    }
+
+    .snowflake {
+        position: absolute;
+        top: -50px;
+        color: rgba(0, 140, 255, 0.8);
+        font-size: 20px;
+        user-select: none;
+        animation: fall linear infinite;
+        filter: drop-shadow(0 0 2px rgba(0, 100, 255, 0.4));
+    }
+
+    body.seasonal-halloween .snowflake {
+        color: #f1d9ff;
+        filter: drop-shadow(0 0 8px rgba(180, 89, 255, .9));
+        animation-name: ghostFall;
+    }
+
+    body.seasonal-christmas .snowflake {
+        color: #fff;
+        filter: drop-shadow(0 0 7px rgba(119, 209, 255, .95));
+    }
+
+    body.seasonal-newyear .snowflake {
+        color: #ffe6a3;
+        filter: drop-shadow(0 0 8px rgba(255, 190, 70, .95));
+    }
+
+    @keyframes ghostFall {
+        0% { transform: translateY(-50px) translateX(0) rotate(-8deg); }
+        25% { transform: translateY(25vh) translateX(25px) rotate(8deg); }
+        50% { transform: translateY(50vh) translateX(-20px) rotate(-8deg); }
+        75% { transform: translateY(75vh) translateX(20px) rotate(8deg); }
+        100% { transform: translateY(110vh) translateX(-10px) rotate(-8deg); }
+    }
+
+    @keyframes fall {
+        0% {
+            transform: translateY(-50px) translateX(0) rotate(0deg);
+        }
+
+        25% {
+            transform: translateY(25vh) translateX(30px) rotate(90deg);
+        }
+
+        50% {
+            transform: translateY(50vh) translateX(-30px) rotate(180deg);
+        }
+
+        75% {
+            transform: translateY(75vh) translateX(30px) rotate(270deg);
+        }
+
+        100% {
+            transform: translateY(110vh) translateX(-20px) rotate(360deg);
+        }
+    }
+
+    #cursor-dust {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 10000;
+        display: none;
+    }
+
+    .cursor-particle {
+        position: fixed;
+        pointer-events: none;
+        font-size: 10px;
+        color: #ffffff;
+        text-shadow:
+            0 0 5px #00aaff,
+            0 0 10px #008cff;
+        animation: christmasDust 0.8s ease-out forwards;
+    }
+
+    #cursor-trail {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 9998;
+        display: none;
+    }
+
+    .seasonal-login-banner {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10001;
+        padding: 10px 18px;
+        border: 1px solid rgba(255, 255, 255, .35);
+        border-radius: 999px;
+        color: #fff;
+        background: rgba(22, 35, 67, .76);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, .25);
+        backdrop-filter: blur(10px);
+        text-align: center;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .seasonal-login-banner[hidden] { display: none !important; }
+    body.seasonal-christmas { background-image: linear-gradient(135deg, rgba(13, 53, 42, .28), rgba(12, 36, 60, .2)), url('<?= base_url('assets/images/christmas.jpg'); ?>'); }
+    body.seasonal-halloween { background-image: linear-gradient(135deg, rgba(27, 10, 48, .78), rgba(83, 34, 90, .35)), url('<?= base_url('assets/images/halloween.jpeg'); ?>'); }
+    body.seasonal-newyear { background-image: linear-gradient(135deg, rgba(16, 25, 57, .58), rgba(112, 66, 112, .28)), url('<?= base_url('assets/images/christmas.jpg'); ?>'); }
+    body.seasonal-halloween .glass-card { box-shadow: 0 0 34px rgba(169, 89, 225, .48); }
+    body.seasonal-christmas .glass-card { box-shadow: 0 0 34px rgba(104, 220, 175, .42); }
+    body.seasonal-newyear .glass-card { box-shadow: 0 0 34px rgba(255, 203, 103, .48); }
+    body.seasonal-halloween .btn-login { background-color: #704095; }
+    body.seasonal-christmas .btn-login { background-color: #247354; }
+    body.seasonal-newyear .btn-login { background-color: #574574; }
+
+    @media (max-width: 480px) {
+        .seasonal-login-banner { top: 12px; max-width: calc(100vw - 24px); white-space: normal; }
+        .glass-card { width: min(400px, calc(100vw - 30px)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .snowflake, .cursor-particle { animation-duration: 2s !important; }
+    }
+
+    @keyframes christmasDust {
+        0% {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+        }
+
+        100% {
+            opacity: 0;
+            transform: translate(var(--move-x),
+                    var(--move-y)) scale(0);
+        }
+    }
 </style>
 
 <head>
@@ -325,7 +469,14 @@
     <link rel="icon" type="image/png" href="<?= base_url('assets/images/loan.png'); ?>">
 </head>
 
+<div id="seasonal-login-banner" class="seasonal-login-banner" role="status" aria-live="polite" hidden>
+    <span id="seasonal-login-banner-text"></span>
+</div>
+<canvas id="cursor-trail" aria-hidden="true"></canvas>
+
 <div class="container">
+    <div id="snow"></div>
+    <div id="cursor-dust"></div>
     <div class="login-container">
         <div class="glass-card">
 
@@ -397,14 +548,14 @@
                 success: function (response) {
                     console.log(response);
 
-// -------------------------ibalik ra og mo bayad na--------------------
+                    // -------------------------ibalik ra og mo bayad na--------------------
                     if (response.success) {
                         Swal.close();
                         window.location.href = response.redirect;
                     } else {
                         Swal.fire("Error", response.message, "error");
                     }
-// -------------------------ibalik ra og mo bayad na--------------------
+                    // -------------------------ibalik ra og mo bayad na--------------------
 
                     // if (response.success) {
                     //     Swal.close(); // close loading
@@ -441,4 +592,197 @@
             icon.classList.replace("mdi-eye-off-outline", "mdi-eye-outline");
         }
     }
+
+    const snow = document.getElementById('snow');
+    const cursorDust = document.getElementById('cursor-dust');
+    const trailCanvas = document.getElementById('cursor-trail');
+    const trailContext = trailCanvas.getContext('2d');
+    const seasonalBanner = document.getElementById('seasonal-login-banner');
+    const seasonalBannerText = document.getElementById('seasonal-login-banner-text');
+    const trailPoints = [];
+    let currentSeasonalMode = 'none';
+    let effectsEnabled = false;
+    let trailFrame = null;
+
+    function getSeasonalPreviewMode() {
+        const preview = new URLSearchParams(window.location.search).get('seasonal_preview');
+        return ['halloween', 'christmas', 'newyear'].includes(preview) ? preview : null;
+    }
+
+    function getSeasonalDate(now) {
+        const preview = getSeasonalPreviewMode();
+        if (preview === 'halloween') return new Date(now.getFullYear(), 9, 17);
+        if (preview === 'christmas') return new Date(now.getFullYear(), 11, 1);
+        if (preview === 'newyear') return new Date(now.getFullYear(), 11, 26);
+        return now;
+    }
+
+    function getSeasonalMode(date) {
+        const month = date.getMonth();
+        const day = date.getDate();
+        if (month === 9 && day >= 17) return 'halloween';
+        if (month === 11 && day <= 25) return 'christmas';
+        if ((month === 11 && day >= 26) || (month === 0 && day === 1)) return 'newyear';
+        return 'none';
+    }
+
+    function resizeTrailCanvas() {
+        trailCanvas.width = window.innerWidth * window.devicePixelRatio;
+        trailCanvas.height = window.innerHeight * window.devicePixelRatio;
+        trailContext.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+    }
+
+    function setLoginEffects(enabled) {
+        effectsEnabled = enabled;
+        snow.style.display = enabled ? 'block' : 'none';
+        cursorDust.style.display = enabled ? 'block' : 'none';
+        trailCanvas.style.display = enabled ? 'block' : 'none';
+        document.querySelectorAll('.btn-login').forEach(function (button) {
+            button.classList.toggle('seasonal-button', enabled);
+        });
+
+        if (enabled && trailFrame === null) {
+            trailFrame = requestAnimationFrame(drawSeasonalTrail);
+        } else if (!enabled && trailFrame !== null) {
+            cancelAnimationFrame(trailFrame);
+            trailFrame = null;
+            trailContext.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+            trailPoints.length = 0;
+        }
+    }
+
+    function refreshLoginSeason() {
+        const now = new Date();
+        const date = getSeasonalDate(now);
+        currentSeasonalMode = getSeasonalMode(date);
+        document.body.classList.remove('seasonal-halloween', 'seasonal-christmas', 'seasonal-newyear');
+
+        const symbols = currentSeasonalMode === 'halloween'
+            ? ['👻', '🦇', '🕸️']
+            : currentSeasonalMode === 'newyear'
+                ? ['🎉', '🎊', '✨']
+                : ['❄', '❅', '✦'];
+
+        if (currentSeasonalMode !== 'none') {
+            document.body.classList.add('seasonal-' + currentSeasonalMode);
+            snow.style.display = 'block';
+            document.querySelectorAll('#snow .snowflake').forEach(function (flake, index) {
+                flake.textContent = symbols[index % symbols.length];
+            });
+
+            const target = currentSeasonalMode === 'halloween'
+                ? new Date(date.getFullYear(), 10, 1)
+                : currentSeasonalMode === 'christmas'
+                    ? new Date(date.getFullYear(), 11, 25)
+                    : new Date(date.getFullYear() + (date.getMonth() === 11 ? 1 : 0), 0, 1);
+            const today = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+            const days = Math.max(0, Math.ceil((target - today) / 86400000));
+            const eventName = currentSeasonalMode === 'halloween' ? 'Spooky season'
+                : currentSeasonalMode === 'christmas' ? 'Christmas season' : 'New Year';
+            const countdown = currentSeasonalMode === 'halloween'
+                ? days + ' days until November 1'
+                : currentSeasonalMode === 'christmas'
+                    ? days === 0 ? 'Merry Christmas!' : days + ' days until Christmas'
+                    : days === 0 ? 'Happy New Year!' : days + ' days until New Year';
+            const previewText = getSeasonalPreviewMode() ? ' · PREVIEW' : '';
+            seasonalBannerText.textContent = symbols[0] + '  ' + eventName + ' · ' + date.toLocaleDateString(undefined, {
+                month: 'long', day: 'numeric', year: 'numeric'
+            }) + ' · ' + countdown + previewText;
+            seasonalBanner.hidden = false;
+            setLoginEffects(true);
+        } else {
+            seasonalBanner.hidden = true;
+            setLoginEffects(false);
+        }
+
+        const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
+        setTimeout(refreshLoginSeason, nextMidnight.getTime() - now.getTime());
+    }
+
+    function createCursorParticle(x, y) {
+        if (!effectsEnabled) return;
+        const particle = document.createElement('span');
+        particle.className = 'cursor-particle';
+        const particles = currentSeasonalMode === 'halloween'
+            ? ['👻', '🦇', '🕸️']
+            : currentSeasonalMode === 'newyear'
+                ? ['✨', '🎉', '⭐']
+                : ['❄', '✦', '✧', '•', '❅'];
+        particle.textContent = particles[Math.floor(Math.random() * particles.length)];
+        particle.style.color = currentSeasonalMode === 'halloween' ? '#efd9ff'
+            : currentSeasonalMode === 'newyear' ? '#ffe6a3' : '#dff7ff';
+        particle.style.textShadow = currentSeasonalMode === 'halloween'
+            ? '0 0 8px #a454e8, 0 0 16px #ff9142'
+            : currentSeasonalMode === 'newyear' ? '0 0 8px #f6b84a, 0 0 16px #e98eb5'
+                : '0 0 7px #6ec6ff, 0 0 14px #4fa8ff';
+        particle.style.left = (x + Math.random() * 20 - 10) + 'px';
+        particle.style.top = (y + Math.random() * 20 - 10) + 'px';
+        particle.style.setProperty('--move-x', (Math.random() * 60 - 30) + 'px');
+        particle.style.setProperty('--move-y', (Math.random() * -60 - 10) + 'px');
+        particle.style.fontSize = (Math.random() * 9 + 10) + 'px';
+        cursorDust.appendChild(particle);
+        setTimeout(() => particle.remove(), 1500);
+    }
+
+    function drawSeasonalTrail() {
+        if (!effectsEnabled) {
+            trailFrame = null;
+            return;
+        }
+        trailContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = trailPoints.length - 1; i >= 0; i--) {
+            trailPoints[i].life -= 0.045;
+            if (trailPoints[i].life <= 0) trailPoints.splice(i, 1);
+        }
+        if (trailPoints.length > 1) {
+            const colors = currentSeasonalMode === 'halloween'
+                ? ['rgba(173, 91, 228, 0)', '#d5a4ff', '#ff9b42']
+                : currentSeasonalMode === 'newyear'
+                    ? ['rgba(255, 230, 163, 0)', '#ffe6a3', '#e98eb5']
+                    : ['rgba(214, 243, 255, 0)', '#c8efff', '#96daff'];
+            const gradient = trailContext.createLinearGradient(
+                trailPoints[0].x, trailPoints[0].y,
+                trailPoints[trailPoints.length - 1].x, trailPoints[trailPoints.length - 1].y
+            );
+            gradient.addColorStop(0, colors[0]);
+            gradient.addColorStop(.55, colors[1]);
+            gradient.addColorStop(1, colors[2]);
+            trailContext.beginPath();
+            trailContext.moveTo(trailPoints[0].x, trailPoints[0].y);
+            trailPoints.forEach(point => trailContext.lineTo(point.x, point.y));
+            trailContext.strokeStyle = gradient;
+            trailContext.lineWidth = 5;
+            trailContext.lineCap = 'round';
+            trailContext.shadowBlur = 18;
+            trailContext.shadowColor = colors[2];
+            trailContext.stroke();
+            trailContext.shadowBlur = 0;
+        }
+        trailFrame = requestAnimationFrame(drawSeasonalTrail);
+    }
+
+    document.addEventListener('mousemove', function (event) {
+        if (!effectsEnabled) return;
+        createCursorParticle(event.clientX, event.clientY);
+        trailPoints.push({ x: event.clientX, y: event.clientY, life: 1 });
+        if (trailPoints.length > 28) trailPoints.shift();
+    });
+
+    window.addEventListener('resize', resizeTrailCanvas);
+    resizeTrailCanvas();
+
+    for (let i = 0; i < 50; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = '❄';
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.fontSize = (Math.random() * 15 + 10) + 'px';
+        const duration = Math.random() * 8 + 6;
+        flake.style.animationDuration = duration + 's';
+        flake.style.animationDelay = -(Math.random() * duration) + 's';
+        flake.style.opacity = Math.random() * .5 + .4;
+        snow.appendChild(flake);
+    }
+
+    document.addEventListener('DOMContentLoaded', refreshLoginSeason);
 </script>
