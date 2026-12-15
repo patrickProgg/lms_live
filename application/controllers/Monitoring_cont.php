@@ -177,7 +177,7 @@ class Monitoring_cont extends CI_Controller
             a.contact_no_1, 
             a.contact_no_2,
             CONCAT(a.contact_no_1, " | ", a.contact_no_2) AS contact_no,
-            COUNT(DISTINCT b.id) AS loan_count,
+            COUNT(DISTINCT CASE WHEN b.status = "completed" THEN b.id END) AS loan_count,
             COALESCE(SUM(
                 CASE 
                     WHEN b.status = "overdue" THEN COALESCE(p.payment_total, 0)
