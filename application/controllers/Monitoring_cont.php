@@ -138,11 +138,10 @@ class Monitoring_cont extends CI_Controller
             0 => 'a.acc_no',
             1 => 'a.full_name',
             2 => 'a.address',
-            3 => 'contact_no',
-            4 => 'loan_count',
-            5 => 'latest_running_balance',
-            6 => 'a.date_added',
-            7 => 'latest_due_date',
+            3 => 'loan_count',
+            4 => 'latest_running_balance',
+            5 => 'a.date_added',
+            6 => 'latest_due_date',
         ];
         $orderColumn = $columns[$orderIdx] ?? 'a.id';
 
@@ -159,8 +158,6 @@ class Monitoring_cont extends CI_Controller
             $this->db->group_start()
                 ->like('a.full_name', $searchValue)
                 ->or_like('a.address', $searchValue)
-                ->or_like('a.contact_no_1', $searchValue)
-                ->or_like('a.contact_no_2', $searchValue)
                 ->or_like('a.date_added', $searchValue)
                 ->or_like('a.acc_no', $searchValue)
                 ->group_end();
@@ -174,16 +171,8 @@ class Monitoring_cont extends CI_Controller
             a.full_name, 
             a.address, 
             a.date_added,
-            a.contact_no_1, 
-            a.contact_no_2,
             CONCAT(a.contact_no_1, " | ", a.contact_no_2) AS contact_no,
             COUNT(DISTINCT CASE WHEN b.status = "completed" THEN b.id END) AS loan_count,
-            COALESCE(SUM(
-                CASE 
-                    WHEN b.status = "overdue" THEN COALESCE(p.payment_total, 0)
-                    ELSE b.capital_amt
-                END
-            ), 0) AS total_loan_amount,
             MAX(CASE WHEN b.status = "ongoing" THEN b.due_date END) AS latest_due_date,
             (
                 SELECT b2.capital_amt FROM tbl_loan b2
@@ -206,8 +195,6 @@ class Monitoring_cont extends CI_Controller
             $this->db->group_start()
                 ->like('a.full_name', $searchValue)
                 ->or_like('a.address', $searchValue)
-                ->or_like('a.contact_no_1', $searchValue)
-                ->or_like('a.contact_no_2', $searchValue)
                 ->or_like('a.date_added', $searchValue)
                 ->or_like('a.acc_no', $searchValue)
                 ->group_end();
