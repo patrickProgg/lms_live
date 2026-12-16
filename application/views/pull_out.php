@@ -528,7 +528,7 @@
 
                                     <!-- Processing Fee -->
                                     <div class="col-6">
-                                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden" style="cursor:pointer">
                                             <div class="row g-0">
                                                 <div class="col">
                                                     <div class="card-body p-3">
