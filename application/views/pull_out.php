@@ -139,12 +139,24 @@
 
     .withdrawal-balance-grid .card {
         height: 100%;
-        border: 1px solid #e3e9ef !important;
-        box-shadow: none !important;
+        border: 1px solid #e1e8ef !important;
+        border-radius: 10px !important;
+        background: #fff;
+        box-shadow: 0 2px 7px rgba(24, 50, 75, .045) !important;
+        transition: border-color .16s ease, box-shadow .16s ease;
+    }
+
+    .withdrawal-balance-grid .card:hover {
+        border-color: #c3d2df !important;
+        box-shadow: 0 4px 12px rgba(24, 50, 75, .08) !important;
     }
 
     .withdrawal-balance-grid .card-body {
-        padding: 9px 11px !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 74px;
+        padding: 9px 12px !important;
     }
 
     .withdrawal-balance-grid label {
@@ -153,10 +165,27 @@
         letter-spacing: .035em;
     }
 
-    .withdrawal-balance-grid .form-control {
+    .withdrawal-balance-grid label i {
+        color: #a3b1be !important;
+    }
+
+    .withdrawal-balance-grid > .col-6:first-child .card {
+        background: #f0f6fb;
+        border-color: #c8dbea !important;
+    }
+
+    .withdrawal-balance-grid > .col-6:first-child label i {
+        color: #3f7fae !important;
+    }
+
+    .withdrawal-balance-grid .withdrawal-balance-value {
+        display: block;
         width: 100% !important;
         min-width: 0;
-        font-size: 1rem !important;
+        font-size: 1.2rem !important;
+        line-height: 1.3;
+        color: #273746;
+        font-weight: 700;
     }
 
     @media (max-width: 991.98px) {
@@ -515,10 +544,7 @@
                                                         </label>
                                                         <div class="d-flex align-items-end">
                                                             <span class="text-muted me-1">₱</span>
-                                                            <input type="text"
-                                                                class="form-control border-0 p-0 fs-4 fw-bold text-dark"
-                                                                id="total_pullout" value="0.00" readonly
-                                                                style="background: transparent; height: auto; width: auto;">
+                                                            <span class="withdrawal-balance-value" id="total_pullout">0.00</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -540,10 +566,7 @@
                                                         </label>
                                                         <div class="d-flex align-items-end">
                                                             <span class="text-muted me-1">₱</span>
-                                                            <input type="text"
-                                                                class="form-control border-0 p-0 fs-4 fw-bold text-dark"
-                                                                id="processing_fee_balance" value="0.00" readonly
-                                                                style="background: transparent; height: auto; width: auto;">
+                                                            <span class="withdrawal-balance-value" id="processing_fee_balance">0.00</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -565,10 +588,7 @@
                                                         </label>
                                                         <div class="d-flex align-items-end">
                                                             <span class="text-muted me-1">₱</span>
-                                                            <input type="text"
-                                                                class="form-control border-0 p-0 fs-4 fw-bold text-dark"
-                                                                id="ticket_balance" value="0.00" readonly
-                                                                style="background: transparent; height: auto; width: auto;">
+                                                            <span class="withdrawal-balance-value" id="ticket_balance">0.00</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -590,10 +610,7 @@
                                                         </label>
                                                         <div class="d-flex align-items-end">
                                                             <span class="text-muted me-1">₱</span>
-                                                            <input type="text"
-                                                                class="form-control border-0 p-0 fs-4 fw-bold text-dark"
-                                                                id="profit_balance" value="0.00" readonly
-                                                                style="background: transparent; height: auto; width: auto;">
+                                                            <span class="withdrawal-balance-value" id="profit_balance">0.00</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -615,10 +632,7 @@
                                                         </label>
                                                         <div class="d-flex align-items-end">
                                                             <span class="text-muted me-1">₱</span>
-                                                            <input type="text"
-                                                                class="form-control border-0 p-0 fs-4 fw-bold text-dark"
-                                                                id="expansion_balance" value="0.00" readonly
-                                                                style="background: transparent; height: auto; width: auto;">
+                                                            <span class="withdrawal-balance-value" id="expansion_balance">0.00</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -640,10 +654,7 @@
                                                         </label>
                                                         <div class="d-flex align-items-end">
                                                             <span class="text-muted me-1">₱</span>
-                                                            <input type="text"
-                                                                class="form-control border-0 p-0 fs-4 fw-bold text-dark"
-                                                                id="capital_balance" value="0.00" readonly
-                                                                style="background: transparent; height: auto; width: auto;">
+                                                            <span class="withdrawal-balance-value" id="capital_balance">0.00</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -665,10 +676,7 @@
                                                         </label>
                                                         <div class="d-flex align-items-end">
                                                             <span class="text-muted me-1">₱</span>
-                                                            <input type="text"
-                                                                class="form-control border-0 p-0 fs-4 fw-bold text-dark"
-                                                                id="christmas_balance" value="0.00" readonly
-                                                                style="background: transparent; height: auto; width: auto;">
+                                                            <span class="withdrawal-balance-value" id="christmas_balance">0.00</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -1270,37 +1278,37 @@
                 Swal.close();
 
                 // Update all balance fields
-                $('#total_pullout').val(parseFloat(res.total_pullout).toLocaleString('en-US', {
+                $('#total_pullout').text(parseFloat(res.total_pullout).toLocaleString('en-US', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
                 }));
 
-                $('#processing_fee_balance').val(parseFloat(res.processing_fee).toLocaleString('en-US', {
+                $('#processing_fee_balance').text(parseFloat(res.processing_fee).toLocaleString('en-US', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
                 }));
 
-                $('#ticket_balance').val(parseFloat(res.ticket).toLocaleString('en-US', {
+                $('#ticket_balance').text(parseFloat(res.ticket).toLocaleString('en-US', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
                 }));
 
-                $('#profit_balance').val(parseFloat(res.profit).toLocaleString('en-US', {
+                $('#profit_balance').text(parseFloat(res.profit).toLocaleString('en-US', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
                 }));
 
-                $('#expansion_balance').val(parseFloat(res.expansion).toLocaleString('en-US', {
+                $('#expansion_balance').text(parseFloat(res.expansion).toLocaleString('en-US', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
                 }));
 
-                $('#capital_balance').val(parseFloat(res.capital).toLocaleString('en-US', {
+                $('#capital_balance').text(parseFloat(res.capital).toLocaleString('en-US', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
                 }));
 
-                $('#christmas_balance').val(parseFloat(res.christmas).toLocaleString('en-US', {
+                $('#christmas_balance').text(parseFloat(res.christmas).toLocaleString('en-US', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
                 }));
@@ -1432,7 +1440,7 @@
 
                 // Process withdrawal
                 $('#process_withdrawal').click(function () {
-                    let total_pullout = parseFloat($('#total_pullout').val().replace(/,/g, ''));
+                    let total_pullout = parseFloat($('#total_pullout').text().replace(/,/g, ''));
                     let amount = $('#withdraw_amount').val();
                     let date = $('#withdrawal_date').val();
                     let method = $('#payment_method').val();
