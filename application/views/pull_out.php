@@ -137,6 +137,45 @@
         }
     }
 
+    .withdrawal-balance-grid .card {
+        height: 100%;
+        border: 1px solid #e3e9ef !important;
+        box-shadow: none !important;
+    }
+
+    .withdrawal-balance-grid .card-body {
+        padding: 9px 11px !important;
+    }
+
+    .withdrawal-balance-grid label {
+        color: #637487 !important;
+        font-size: .66rem;
+        letter-spacing: .035em;
+    }
+
+    .withdrawal-balance-grid .form-control {
+        width: 100% !important;
+        min-width: 0;
+        font-size: 1rem !important;
+    }
+
+    @media (max-width: 991.98px) {
+        #withdrawPullout .modal-dialog {
+            max-width: 720px !important;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        #withdrawPullout .modal-body {
+            padding: 14px;
+        }
+
+        .withdrawal-balance-grid .col-6 {
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+    }
+
     /* Soft background colors for badges */
     .bg-warning-soft {
         background-color: #fff3cd !important;
@@ -444,7 +483,7 @@
         </div>
 
         <div class="modal fade" id="withdrawPullout" data-bs-backdrop="static" data-bs-keyboard="false">
-            <div class="modal-dialog" style="max-width:600px; margin-top: 10px;">
+            <div class="modal-dialog modal-xl modal-dialog-scrollable" style="max-width:1140px; margin-top: 10px;">
                 <div class="modal-content">
 
                     <div class="modal-header bg-light border-bottom">
@@ -456,12 +495,14 @@
                     </div>
 
                     <div class="modal-body">
-                        <div class="container">
+                        <div class="container-fluid p-0">
+                            <div class="row g-3 align-items-start">
                             <!-- Pullout Balance Card -->
-                            <div class="mb-4">
-                                <div class="row g-3">
+                            <div class="col-lg-5">
+                                <h6 class="text-uppercase small fw-bold text-muted mb-2">Available Balances</h6>
+                                <div class="row g-2 withdrawal-balance-grid">
                                     <!-- Pullout Balance -->
-                                    <div class="col-md-6 col-xl-4">
+                                    <div class="col-6">
                                         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                                             <div class="row g-0">
                                                 <div class="col">
@@ -486,7 +527,7 @@
                                     </div>
 
                                     <!-- Processing Fee -->
-                                    <div class="col-md-6 col-xl-4">
+                                    <div class="col-6">
                                         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                                             <div class="row g-0">
                                                 <div class="col">
@@ -511,7 +552,7 @@
                                     </div>
 
                                     <!-- Ticket -->
-                                    <div class="col-md-6 col-xl-4">
+                                    <div class="col-6">
                                         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                                             <div class="row g-0">
                                                 <div class="col">
@@ -536,7 +577,7 @@
                                     </div>
 
                                     <!-- Profit -->
-                                    <div class="col-md-6 col-xl-4">
+                                    <div class="col-6">
                                         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                                             <div class="row g-0">
                                                 <div class="col">
@@ -561,7 +602,7 @@
                                     </div>
 
                                     <!-- Expansion -->
-                                    <div class="col-md-6 col-xl-4">
+                                    <div class="col-6">
                                         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                                             <div class="row g-0">
                                                 <div class="col">
@@ -586,7 +627,7 @@
                                     </div>
 
                                     <!-- Capital -->
-                                    <div class="col-md-6 col-xl-4">
+                                    <div class="col-6">
                                         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                                             <div class="row g-0">
                                                 <div class="col">
@@ -611,7 +652,7 @@
                                     </div>
 
                                     <!-- Christmas -->
-                                    <div class="col-md-6 col-xl-4">
+                                    <div class="col-6">
                                         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                                             <div class="row g-0">
                                                 <div class="col">
@@ -637,6 +678,7 @@
                                 </div>
                             </div>
 
+                            <div class="col-lg-7">
                             <!-- Withdrawal Form -->
                             <div class="card border-0 shadow-sm rounded-4">
                                 <div class="card-header bg-white border-0 pt-2 px-4">
@@ -774,6 +816,8 @@
                                         <i class="fas fa-times me-1"></i> Cancel
                                     </button>
                                 </div>
+                            </div>
+                            </div>
                             </div>
                         </div>
                     </div>
