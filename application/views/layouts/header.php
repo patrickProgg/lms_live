@@ -409,8 +409,13 @@
         }
 
         body.seasonal-newyear .snowflake {
-            color: #ffe6a3;
-            filter: drop-shadow(0 0 7px rgba(255, 190, 70, 0.9));
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 207, 145, .95) 0%, rgba(239, 126, 43, .8) 52%, rgba(122, 54, 22, 0) 100%);
+            color: transparent;
+            filter: blur(.5px) drop-shadow(0 0 4px rgba(242, 133, 52, .65));
+            animation-name: ghostFall;
         }
 
         @keyframes ghostFall {
@@ -1171,7 +1176,7 @@
             const symbols = currentSeasonalMode === 'halloween'
                 ? ['']
                 : currentSeasonalMode === 'newyear'
-                    ? ['🎉', '🎊', '✨']
+                    ? ['']
                     : ['❄', '❅', '✦'];
             document.querySelectorAll('#snow .snowflake').forEach(function (flake, index) {
                 flake.textContent = symbols[index % symbols.length];
