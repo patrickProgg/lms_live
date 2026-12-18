@@ -618,22 +618,31 @@
 
                                 <div class="mb-3">
                                     <?php
-                                    $min_month = $monthly_payments ? min(array_filter($monthly_payments)) : 0;
-                                    $min_month_index = $min_month ? array_search($min_month, $monthly_payments) : 0;
-                                    $min_month_name = $months[$min_month_index] ?? 'N/A';
+                                    // Normalize: ensure it's an array and drop empty/zero values
+                                    $payments = is_array($monthly_payments) ? $monthly_payments : [];
+                                    $non_zero = array_filter($payments, function ($v) {
+                                        return $v !== null && $v !== '' && (float) $v > 0;
+                                    });
+
+                                    $min_month = !empty($non_zero) ? min($non_zero) : 0;
+                                    $min_month_index = $min_month ? array_search($min_month, $payments) : false;
+                                    $min_month_name = ($min_month_index !== false && isset($months[$min_month_index]))
+                                        ? $months[$min_month_index]
+                                        : 'N/A';
+
+                                    $year_total = is_numeric($year_total_payment) ? (float) $year_total_payment : 0;
+                                    $bar_width = ($min_month > 0 && $year_total > 0)
+                                        ? ($min_month / $year_total) * 100
+                                        : 0;
                                     ?>
                                     <div class="d-flex justify-content-between mb-1">
-                                        <span class="text-muted">Lowest Month (
-                                            <?php echo $min_month_name; ?>)
-                                        </span>
+                                        <span class="text-muted">Lowest Month (<?php echo $min_month_name; ?>)</span>
                                         <span class="font-weight-bold text-info lowest-month">
-                                            ₱
-                                            <?php echo number_format($min_month, 2); ?>
+                                            ₱ <?php echo number_format($min_month, 2); ?>
                                         </span>
                                     </div>
                                     <div class="progress" style="height: 8px;">
-                                        <div class="progress-bar bg-info"
-                                            style="width: <?php echo $min_month ? ($min_month / max($year_total_payment, 1)) * 100 : 0; ?>%">
+                                        <div class="progress-bar bg-info" style="width: <?php echo $bar_width; ?>%">
                                         </div>
                                     </div>
                                 </div>

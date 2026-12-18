@@ -146,14 +146,14 @@ class View_ui_cont extends CI_Controller
             ->where('status !=', '1')
             ->get('tbl_pull_out')
             ->row()
-            ->total_pull_out;
+            ->total_pull_out ?: 0;
 
         $data['total_expenses'] = $this->db
             ->select_sum('amt')
             ->where('status !=', '1')
             ->get('tbl_expenses')
             ->row()
-            ->amt;
+            ->amt ?: 0;
 
         $query = $this->db
             ->select('processing_fee, ticket, profit, expansion, capital, christmas, pull_out_bal')
