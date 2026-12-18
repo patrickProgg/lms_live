@@ -336,27 +336,50 @@
     }
 
     body.seasonal-halloween .snowflake {
-        color: #f1d9ff;
-        filter: drop-shadow(0 0 8px rgba(180, 89, 255, .9));
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(224, 218, 205, .9) 0%, rgba(128, 119, 108, .65) 55%, rgba(70, 66, 61, 0) 100%);
+        color: transparent;
+        filter: blur(.5px) drop-shadow(0 0 3px rgba(153, 145, 133, .35));
         animation-name: ghostFall;
     }
 
     body.seasonal-christmas .snowflake {
-        color: #fff;
-        filter: drop-shadow(0 0 7px rgba(119, 209, 255, .95));
+        color: rgba(255, 255, 255, .95);
+        filter: drop-shadow(0 0 5px rgba(132, 216, 255, .9));
     }
 
     body.seasonal-newyear .snowflake {
-        color: #ffe6a3;
-        filter: drop-shadow(0 0 8px rgba(255, 190, 70, .95));
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 207, 145, .95) 0%, rgba(239, 126, 43, .8) 52%, rgba(122, 54, 22, 0) 100%);
+        color: transparent;
+        filter: blur(.5px) drop-shadow(0 0 4px rgba(242, 133, 52, .65));
+        animation-name: ghostFall;
     }
 
     @keyframes ghostFall {
-        0% { transform: translateY(-50px) translateX(0) rotate(-8deg); }
-        25% { transform: translateY(25vh) translateX(25px) rotate(8deg); }
-        50% { transform: translateY(50vh) translateX(-20px) rotate(-8deg); }
-        75% { transform: translateY(75vh) translateX(20px) rotate(8deg); }
-        100% { transform: translateY(110vh) translateX(-10px) rotate(-8deg); }
+        0% {
+            transform: translateY(-50px) translateX(0) rotate(-8deg);
+        }
+
+        25% {
+            transform: translateY(25vh) translateX(25px) rotate(8deg);
+        }
+
+        50% {
+            transform: translateY(50vh) translateX(-20px) rotate(-8deg);
+        }
+
+        75% {
+            transform: translateY(75vh) translateX(20px) rotate(8deg);
+        }
+
+        100% {
+            transform: translateY(110vh) translateX(-10px) rotate(-8deg);
+        }
     }
 
     @keyframes fall {
@@ -428,24 +451,64 @@
         white-space: nowrap;
     }
 
-    .seasonal-login-banner[hidden] { display: none !important; }
-    body.seasonal-christmas { background-image: linear-gradient(135deg, rgba(13, 53, 42, .28), rgba(12, 36, 60, .2)), url('<?= base_url('assets/images/christmas.jpg'); ?>'); }
-    body.seasonal-halloween { background-image: linear-gradient(135deg, rgba(27, 10, 48, .78), rgba(83, 34, 90, .35)), url('<?= base_url('assets/images/halloween.jpeg'); ?>'); }
-    body.seasonal-newyear { background-image: linear-gradient(135deg, rgba(16, 25, 57, .58), rgba(112, 66, 112, .28)), url('<?= base_url('assets/images/christmas.jpg'); ?>'); }
-    body.seasonal-halloween .glass-card { box-shadow: 0 0 34px rgba(169, 89, 225, .48); }
-    body.seasonal-christmas .glass-card { box-shadow: 0 0 34px rgba(104, 220, 175, .42); }
-    body.seasonal-newyear .glass-card { box-shadow: 0 0 34px rgba(255, 203, 103, .48); }
-    body.seasonal-halloween .btn-login { background-color: #704095; }
-    body.seasonal-christmas .btn-login { background-color: #247354; }
-    body.seasonal-newyear .btn-login { background-color: #574574; }
+    .seasonal-login-banner[hidden] {
+        display: none !important;
+    }
+
+    body.seasonal-christmas {
+        background-image: linear-gradient(135deg, rgba(13, 53, 42, .28), rgba(12, 36, 60, .2)), url('<?= base_url('assets/images/christmas.jpg'); ?>');
+    }
+
+    body.seasonal-halloween {
+        background-image: linear-gradient(135deg, rgba(27, 10, 48, .78), rgba(83, 34, 90, .35)), url('<?= base_url('assets/images/halloween.jpeg'); ?>');
+    }
+
+    body.seasonal-newyear {
+        background-image: linear-gradient(135deg, rgba(16, 25, 57, .58), rgba(112, 66, 112, .28)), url('<?= base_url('assets/images/christmas.jpg'); ?>');
+    }
+
+    body.seasonal-halloween .glass-card {
+        box-shadow: 0 0 34px rgba(169, 89, 225, .48);
+    }
+
+    body.seasonal-christmas .glass-card {
+        box-shadow: 0 0 34px rgba(104, 220, 175, .42);
+    }
+
+    body.seasonal-newyear .glass-card {
+        box-shadow: 0 0 34px rgba(255, 203, 103, .48);
+    }
+
+    body.seasonal-halloween .btn-login {
+        background-color: #704095;
+    }
+
+    body.seasonal-christmas .btn-login {
+        background-color: #247354;
+    }
+
+    body.seasonal-newyear .btn-login {
+        background-color: #574574;
+    }
 
     @media (max-width: 480px) {
-        .seasonal-login-banner { top: 12px; max-width: calc(100vw - 24px); white-space: normal; }
-        .glass-card { width: min(400px, calc(100vw - 30px)); }
+        .seasonal-login-banner {
+            top: 12px;
+            max-width: calc(100vw - 24px);
+            white-space: normal;
+        }
+
+        .glass-card {
+            width: min(400px, calc(100vw - 30px));
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .snowflake, .cursor-particle { animation-duration: 2s !important; }
+
+        .snowflake,
+        .cursor-particle {
+            animation-duration: 2s !important;
+        }
     }
 
     @keyframes christmasDust {
@@ -667,7 +730,8 @@
             document.body.classList.add('seasonal-' + currentSeasonalMode);
             snow.style.display = 'block';
             document.querySelectorAll('#snow .snowflake').forEach(function (flake, index) {
-                flake.textContent = symbols[index % symbols.length];
+                flake.textContent = currentSeasonalMode === 'halloween' || currentSeasonalMode === 'newyear'
+                    ? '' : symbols[index % symbols.length];
             });
 
             const target = currentSeasonalMode === 'halloween'
@@ -771,10 +835,11 @@
     window.addEventListener('resize', resizeTrailCanvas);
     resizeTrailCanvas();
 
-    for (let i = 0; i < 50; i++) {
+    const seasonalFlakes = ['\u2744', '\u2745', '\u2726'];
+    for (let i = 0; i < 60; i++) {
         const flake = document.createElement('span');
         flake.className = 'snowflake';
-        flake.textContent = '❄';
+        flake.textContent = seasonalFlakes[Math.floor(Math.random() * seasonalFlakes.length)];
         flake.style.left = Math.random() * 100 + 'vw';
         flake.style.fontSize = (Math.random() * 15 + 10) + 'px';
         const duration = Math.random() * 8 + 6;
