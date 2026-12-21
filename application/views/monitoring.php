@@ -630,7 +630,7 @@
                     <div class="modal-content">
                         <div class="modal-header bg-light border-bottom">
                             <h5 class="modal-title fw-bold">
-                                <i class="fas fa-exclamation-triangle me-2 text-danger"></i>
+                                <i class="fas fa-exclamation-triangle me-2 text-primary"></i>
                                 Overdue Loan Processing
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -642,7 +642,7 @@
                                 <div class="card border-0 shadow-sm rounded-4">
                                     <div class="card-header bg-white border-0">
                                         <h6 class="fw-bold mb-0">
-                                            <i class="fas fa-calculator me-2 text-danger"></i>
+                                            <i class="fas fa-calculator me-2 text-primary"></i>
                                             Overdue Loan Details
                                         </h6>
                                     </div>
@@ -695,7 +695,7 @@
                                                 <div class="input-group">
                                                     <span class="input-group-text bg-light border-0 fw-bold">₱</span>
                                                     <input id="new_total_amt" type="text"
-                                                        class="form-control form-control-lg fw-bold text-success"
+                                                        class="form-control form-control-lg fw-bold text-primary"
                                                         readonly style="background-color: #f8f9fa;" />
                                                 </div>
                                                 <small class="text-muted">Capital + Interest + Added Amount</small>
