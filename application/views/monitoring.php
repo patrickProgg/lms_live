@@ -195,7 +195,7 @@
                                 <div class="card border-0 shadow-sm rounded-4">
                                     <div class="card-header bg-white border-0">
                                         <h6 class="fw-bold mb-0">
-                                            <i class="fas fa-hand-holding-usd me-2 text-success"></i>
+                                            <i class="fas fa-hand-holding-usd me-2 text-primary"></i>
                                             Loan Details
                                         </h6>
                                     </div>
@@ -253,22 +253,22 @@
                                             </label>
                                             <div class="d-flex gap-2 flex-wrap">
                                                 <button type="button"
-                                                    class="btn btn-outline-success btn-sm quick-capital"
+                                                    class="btn btn-outline-primary btn-sm quick-capital"
                                                     data-amount="1000">₱1,000</button>
                                                 <button type="button"
-                                                    class="btn btn-outline-success btn-sm quick-capital"
+                                                    class="btn btn-outline-primary btn-sm quick-capital"
                                                     data-amount="2000">₱2,000</button>
                                                 <button type="button"
-                                                    class="btn btn-outline-success btn-sm quick-capital"
+                                                    class="btn btn-outline-primary btn-sm quick-capital"
                                                     data-amount="3000">₱3,000</button>
                                                 <button type="button"
-                                                    class="btn btn-outline-success btn-sm quick-capital"
+                                                    class="btn btn-outline-primary btn-sm quick-capital"
                                                     data-amount="5000">₱5,000</button>
                                                 <button type="button"
-                                                    class="btn btn-outline-success btn-sm quick-capital"
+                                                    class="btn btn-outline-primary btn-sm quick-capital"
                                                     data-amount="10000">₱10,000</button>
                                                 <button type="button"
-                                                    class="btn btn-outline-success btn-sm quick-capital"
+                                                    class="btn btn-outline-primary btn-sm quick-capital"
                                                     data-amount="20000">₱20,000</button>
                                             </div>
                                         </div>

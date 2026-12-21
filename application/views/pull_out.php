@@ -691,7 +691,7 @@
                             <div class="card border-0 shadow-sm rounded-4">
                                 <div class="card-header bg-white border-0 pt-2 px-4">
                                     <h6 class="fw-bold mb-0">
-                                        <i class="fas fa-money-bill-wave me-2 text-primary"></i>
+                                        <i class="fas fa-money-bill-wave me-2 text-danger"></i>
                                         Withdrawal Details
                                     </h6>
                                 </div>
