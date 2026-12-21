@@ -631,7 +631,7 @@
                         <div class="modal-header bg-light border-bottom">
                             <h5 class="modal-title fw-bold">
                                 <i class="fas fa-exclamation-triangle me-2 text-primary"></i>
-                                Overdue Loan Processing
+                                Overdue Loan
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
@@ -643,7 +643,7 @@
                                     <div class="card-header bg-white border-0">
                                         <h6 class="fw-bold mb-0">
                                             <i class="fas fa-calculator me-2 text-primary"></i>
-                                            Overdue Loan Details
+                                            Loan Details
                                         </h6>
                                     </div>
                                     <div class="card-body">
