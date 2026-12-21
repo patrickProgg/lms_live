@@ -45,8 +45,8 @@
 
     /* Quick amount buttons hover */
     .quick-capital:hover {
-        background-color: #198754;
-        border-color: #198754;
+        background-color: var(--bs-primary);
+        border-color: var(--bs-primary);
         color: white;
     }
 
@@ -823,22 +823,22 @@
                                             </label>
                                             <div class="d-flex gap-2 flex-wrap">
                                                 <button type="button"
-                                                    class="btn btn-outline-success btn-sm quick-loan-amount"
+                                                    class="btn btn-outline-primary btn-sm quick-loan-amount"
                                                     data-amount="1000">₱1,000</button>
                                                 <button type="button"
-                                                    class="btn btn-outline-success btn-sm quick-loan-amount"
+                                                    class="btn btn-outline-primary btn-sm quick-loan-amount"
                                                     data-amount="2000">₱2,000</button>
                                                 <button type="button"
-                                                    class="btn btn-outline-success btn-sm quick-loan-amount"
+                                                    class="btn btn-outline-primary btn-sm quick-loan-amount"
                                                     data-amount="3000">₱3,000</button>
                                                 <button type="button"
-                                                    class="btn btn-outline-success btn-sm quick-loan-amount"
+                                                    class="btn btn-outline-primary btn-sm quick-loan-amount"
                                                     data-amount="5000">₱5,000</button>
                                                 <button type="button"
-                                                    class="btn btn-outline-success btn-sm quick-loan-amount"
+                                                    class="btn btn-outline-primary btn-sm quick-loan-amount"
                                                     data-amount="10000">₱10,000</button>
                                                 <button type="button"
-                                                    class="btn btn-outline-success btn-sm quick-loan-amount"
+                                                    class="btn btn-outline-primary btn-sm quick-loan-amount"
                                                     data-amount="20000">₱20,000</button>
                                             </div>
                                         </div>
