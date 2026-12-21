@@ -948,7 +948,7 @@
                     <div class="modal-content">
                         <div class="modal-header bg-light border-bottom">
                             <h5 class="modal-title fw-bold">
-                                <i class="fas fa-balance-scale me-2 text-danger"></i>
+                                <i class="fas fa-balance-scale me-2 text-primary"></i>
                                 Variance Tracking
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -1012,7 +1012,7 @@
                     <div class="modal-content">
                         <div class="modal-header bg-light border-bottom">
                             <h5 class="modal-title fw-bold">
-                                <i class="fas fa-hand-holding-usd me-2 text-danger"></i>
+                                <i class="fas fa-hand-holding-usd me-2 text-primary"></i>
                                 New Variance Data
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -1024,7 +1024,7 @@
                                 <div class="card border-0 shadow-sm rounded-4">
                                     <div class="card-header bg-white border-0">
                                         <h6 class="fw-bold mb-0">
-                                            <i class="fas fa-calculator me-2 text-danger"></i>
+                                            <i class="fas fa-calculator me-2 text-primary"></i>
                                             Variance Details
                                         </h6>
                                     </div>
