@@ -465,7 +465,7 @@
                                                     <button
                                                         class="btn btn-sm btn-outline-secondary dropdown-toggle w-100 text-start"
                                                         type="button" id="dateDropdownBtn" data-bs-toggle="dropdown"
-                                                        aria-expanded="false" style="height: 30px;">
+                                                        aria-expanded="false" style="height: 30px; border: 1px solid var(--bs-secondary)">
                                                         <i class="fas fa-filter me-1"></i> Select Date Range
                                                     </button>
                                                     <ul class="dropdown-menu" id="header_date_arr"
