@@ -160,6 +160,12 @@
         z-index: 2;
     }
 
+    .good-payors-chart-container {
+        position: relative;
+        width: 100%;
+        height: 300px;
+    }
+
     #overdueList {
         position: absolute;
         top: calc(100% + 8px);
@@ -667,7 +673,9 @@
             <div class="card-body pt-3 pb-3">
                 <div class="row">
                     <div class="col-md-8">
-                        <canvas id="goodPayorsChart" style="min-height: 300px; height: 300px;"></canvas>
+                        <div class="good-payors-chart-container">
+                            <canvas id="goodPayorsChart"></canvas>
+                        </div>
                     </div>
                     <div class="col-md-4">
                         <div class="card bg-light">
@@ -1132,6 +1140,7 @@
                     indexAxis: 'y',
                     responsive: true,
                     maintainAspectRatio: false,
+                    resizeDelay: 150,
                     plugins: {
                         legend: {
                             display: false // This hides the entire legend
