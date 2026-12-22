@@ -114,19 +114,19 @@
         font-size: 14px;
     }
 
-    .withdrawal-category-option .form-check-input:checked + .form-check-label {
+    .withdrawal-category-option .form-check-input:checked+.form-check-label {
         border-color: #245b87;
         background: #eef5fb;
         color: #18324b;
         box-shadow: inset 0 0 0 1px #245b87;
     }
 
-    .withdrawal-category-option .form-check-input:checked + .form-check-label i {
+    .withdrawal-category-option .form-check-input:checked+.form-check-label i {
         background: #dcebf7;
         color: #245b87 !important;
     }
 
-    .withdrawal-category-option .form-check-input:focus-visible + .form-check-label {
+    .withdrawal-category-option .form-check-input:focus-visible+.form-check-label {
         outline: 3px solid rgba(76, 134, 179, .25);
         outline-offset: 2px;
     }
@@ -169,12 +169,12 @@
         color: #a3b1be !important;
     }
 
-    .withdrawal-balance-grid > .col-6:first-child .card {
+    .withdrawal-balance-grid>.col-12 .card {
         background: #f0f6fb;
         border-color: #c8dbea !important;
     }
 
-    .withdrawal-balance-grid > .col-6:first-child label i {
+    .withdrawal-balance-grid>.col-12 label i {
         color: #3f7fae !important;
     }
 
@@ -348,15 +348,15 @@
                         <thead class="table-secondary">
                             <tr>
                                 <th style="width: 4%;  vertical-align: middle; text-align:center;">NO</th>
-                                <th style="width: 9%;  vertical-align: middle;">DATE</th>
-                                <th style="width: 11%; vertical-align: middle;">PROCESSING FEE</th>
-                                <th style="width: 10%; vertical-align: middle;">TICKET AMT</th>
-                                <th style="width: 11%; vertical-align: middle;">SHARING PROFIT</th>
-                                <th style="width: 13%; vertical-align: middle;">PONDO PULL OUT FOR EXPANSION</th>
-                                <th style="width: 11%; vertical-align: middle;">PULL OUT CAPITAL</th>
-                                <th style="width: 10%; vertical-align: middle;">CHRISTMAS FUND</th>
-                                <th style="width: 10%; vertical-align: middle;">TOTAL AMT</th>
-                                <th style="width: 11%; vertical-align: middle; text-align: center;">ACTION</th>
+                                <th style="width: 11%;  vertical-align: middle;">DATE</th>
+                                <th style="width: 10%; vertical-align: middle;">PROCESSING FEE</th>
+                                <th style="width: 10%; vertical-align: middle;">TICKET</th>
+                                <th style="width: 10%; vertical-align: middle;">PROFIT</th>
+                                <th style="width: 10%; vertical-align: middle;">EXPANSION</th>
+                                <th style="width: 10%; vertical-align: middle;">CAPITAL</th>
+                                <th style="width: 10%; vertical-align: middle;">CHRISTMAS</th>
+                                <th style="width: 10%; vertical-align: middle;">TOTAL</th>
+                                <th style="width: 15%; vertical-align: middle; text-align: center;">ACTION</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -457,8 +457,8 @@
                                                 <div class="input-group">
                                                     <span class="input-group-text bg-light border-0 fw-bold">₱</span>
                                                     <input type="number" class="form-control form-control-lg"
-                                                        placeholder="0.00" id="christmas" name="christmas"
-                                                        min="0" step="0.01">
+                                                        placeholder="0.00" id="christmas" name="christmas" min="0"
+                                                        step="0.01">
                                                 </div>
                                             </div>
                                         </div>
@@ -526,306 +526,326 @@
                     <div class="modal-body">
                         <div class="container-fluid p-0">
                             <div class="row g-3 align-items-start">
-                            <!-- Pullout Balance Card -->
-                            <div class="col-lg-5">
-                                <h6 class="text-uppercase small fw-bold text-muted mb-2">Available Balances</h6>
-                                <div class="row g-2 withdrawal-balance-grid">
-                                    <!-- Pullout Balance -->
-                                    <div class="col-6">
-                                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-                                            <div class="row g-0">
-                                                <div class="col">
-                                                    <div class="card-body p-3">
-                                                        <label
-                                                            class="text-muted small text-uppercase fw-bold d-block mb-1">
-                                                            <i class="fas fa-circle me-2 text-danger"
-                                                                style="font-size: 8px;"></i>
-                                                            Pullout Balance
-                                                        </label>
-                                                        <div class="d-flex align-items-end">
-                                                            <span class="text-muted me-1">₱</span>
-                                                            <span class="withdrawal-balance-value" id="total_pullout">0.00</span>
+                                <!-- Pullout Balance Card -->
+                                <div class="col-lg-5">
+                                    <h6 class="text-uppercase small fw-bold text-muted mb-2">Available Balances</h6>
+                                    <div class="row g-2 withdrawal-balance-grid">
+                                        <!-- Processing Fee -->
+                                        <div class="col-6">
+                                            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                                                <div class="row g-0">
+                                                    <div class="col">
+                                                        <div class="card-body p-3">
+                                                            <label
+                                                                class="text-muted small text-uppercase fw-bold d-block mb-1">
+                                                                <i class="fas fa-circle me-2 text-warning"
+                                                                    style="font-size: 8px;"></i>
+                                                                Processing Fee
+                                                            </label>
+                                                            <div class="d-flex align-items-end">
+                                                                <span class="text-muted me-1">₱</span>
+                                                                <span class="withdrawal-balance-value"
+                                                                    id="processing_fee_balance">0.00</span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
 
-                                    <!-- Processing Fee -->
-                                    <div class="col-6">
-                                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-                                            <div class="row g-0">
-                                                <div class="col">
-                                                    <div class="card-body p-3">
-                                                        <label
-                                                            class="text-muted small text-uppercase fw-bold d-block mb-1">
-                                                            <i class="fas fa-circle me-2 text-warning"
-                                                                style="font-size: 8px;"></i>
-                                                            Processing Fee
-                                                        </label>
-                                                        <div class="d-flex align-items-end">
-                                                            <span class="text-muted me-1">₱</span>
-                                                            <span class="withdrawal-balance-value" id="processing_fee_balance">0.00</span>
+                                        <!-- Ticket -->
+                                        <div class="col-6">
+                                            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                                                <div class="row g-0">
+                                                    <div class="col">
+                                                        <div class="card-body p-3">
+                                                            <label
+                                                                class="text-muted small text-uppercase fw-bold d-block mb-1">
+                                                                <i class="fas fa-circle me-2 text-info"
+                                                                    style="font-size: 8px;"></i>
+                                                                Ticket
+                                                            </label>
+                                                            <div class="d-flex align-items-end">
+                                                                <span class="text-muted me-1">₱</span>
+                                                                <span class="withdrawal-balance-value"
+                                                                    id="ticket_balance">0.00</span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
 
-                                    <!-- Ticket -->
-                                    <div class="col-6">
-                                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-                                            <div class="row g-0">
-                                                <div class="col">
-                                                    <div class="card-body p-3">
-                                                        <label
-                                                            class="text-muted small text-uppercase fw-bold d-block mb-1">
-                                                            <i class="fas fa-circle me-2 text-info"
-                                                                style="font-size: 8px;"></i>
-                                                            Ticket
-                                                        </label>
-                                                        <div class="d-flex align-items-end">
-                                                            <span class="text-muted me-1">₱</span>
-                                                            <span class="withdrawal-balance-value" id="ticket_balance">0.00</span>
+                                        <!-- Profit -->
+                                        <div class="col-6">
+                                            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                                                <div class="row g-0">
+                                                    <div class="col">
+                                                        <div class="card-body p-3">
+                                                            <label
+                                                                class="text-muted small text-uppercase fw-bold d-block mb-1">
+                                                                <i class="fas fa-circle me-2 text-success"
+                                                                    style="font-size: 8px;"></i>
+                                                                Profit
+                                                            </label>
+                                                            <div class="d-flex align-items-end">
+                                                                <span class="text-muted me-1">₱</span>
+                                                                <span class="withdrawal-balance-value"
+                                                                    id="profit_balance">0.00</span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
 
-                                    <!-- Profit -->
-                                    <div class="col-6">
-                                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-                                            <div class="row g-0">
-                                                <div class="col">
-                                                    <div class="card-body p-3">
-                                                        <label
-                                                            class="text-muted small text-uppercase fw-bold d-block mb-1">
-                                                            <i class="fas fa-circle me-2 text-success"
-                                                                style="font-size: 8px;"></i>
-                                                            Profit
-                                                        </label>
-                                                        <div class="d-flex align-items-end">
-                                                            <span class="text-muted me-1">₱</span>
-                                                            <span class="withdrawal-balance-value" id="profit_balance">0.00</span>
+                                        <!-- Expansion -->
+                                        <div class="col-6">
+                                            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                                                <div class="row g-0">
+                                                    <div class="col">
+                                                        <div class="card-body p-3">
+                                                            <label
+                                                                class="text-muted small text-uppercase fw-bold d-block mb-1">
+                                                                <i class="fas fa-circle me-2 text-primary"
+                                                                    style="font-size: 8px;"></i>
+                                                                Expansion
+                                                            </label>
+                                                            <div class="d-flex align-items-end">
+                                                                <span class="text-muted me-1">₱</span>
+                                                                <span class="withdrawal-balance-value"
+                                                                    id="expansion_balance">0.00</span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
 
-                                    <!-- Expansion -->
-                                    <div class="col-6">
-                                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-                                            <div class="row g-0">
-                                                <div class="col">
-                                                    <div class="card-body p-3">
-                                                        <label
-                                                            class="text-muted small text-uppercase fw-bold d-block mb-1">
-                                                            <i class="fas fa-circle me-2 text-primary"
-                                                                style="font-size: 8px;"></i>
-                                                            Expansion
-                                                        </label>
-                                                        <div class="d-flex align-items-end">
-                                                            <span class="text-muted me-1">₱</span>
-                                                            <span class="withdrawal-balance-value" id="expansion_balance">0.00</span>
+                                        <!-- Capital -->
+                                        <div class="col-6">
+                                            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                                                <div class="row g-0">
+                                                    <div class="col">
+                                                        <div class="card-body p-3">
+                                                            <label
+                                                                class="text-muted small text-uppercase fw-bold d-block mb-1">
+                                                                <i class="fas fa-circle me-2 text-secondary"
+                                                                    style="font-size: 8px;"></i>
+                                                                Capital
+                                                            </label>
+                                                            <div class="d-flex align-items-end">
+                                                                <span class="text-muted me-1">₱</span>
+                                                                <span class="withdrawal-balance-value"
+                                                                    id="capital_balance">0.00</span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
 
-                                    <!-- Capital -->
-                                    <div class="col-6">
-                                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-                                            <div class="row g-0">
-                                                <div class="col">
-                                                    <div class="card-body p-3">
-                                                        <label
-                                                            class="text-muted small text-uppercase fw-bold d-block mb-1">
-                                                            <i class="fas fa-circle me-2 text-secondary"
-                                                                style="font-size: 8px;"></i>
-                                                            Capital
-                                                        </label>
-                                                        <div class="d-flex align-items-end">
-                                                            <span class="text-muted me-1">₱</span>
-                                                            <span class="withdrawal-balance-value" id="capital_balance">0.00</span>
+                                        <!-- Christmas -->
+                                        <div class="col-6">
+                                            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                                                <div class="row g-0">
+                                                    <div class="col">
+                                                        <div class="card-body p-3">
+                                                            <label
+                                                                class="text-muted small text-uppercase fw-bold d-block mb-1">
+                                                                <i class="fas fa-circle me-2 text-success"
+                                                                    style="font-size: 8px;"></i>
+                                                                Christmas Fund
+                                                            </label>
+                                                            <div class="d-flex align-items-end">
+                                                                <span class="text-muted me-1">₱</span>
+                                                                <span class="withdrawal-balance-value"
+                                                                    id="christmas_balance">0.00</span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-
-                                    <!-- Christmas -->
-                                    <div class="col-6">
-                                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-                                            <div class="row g-0">
-                                                <div class="col">
-                                                    <div class="card-body p-3">
-                                                        <label
-                                                            class="text-muted small text-uppercase fw-bold d-block mb-1">
-                                                            <i class="fas fa-circle me-2 text-success"
-                                                                style="font-size: 8px;"></i>
-                                                            Christmas Fund
-                                                        </label>
-                                                        <div class="d-flex align-items-end">
-                                                            <span class="text-muted me-1">₱</span>
-                                                            <span class="withdrawal-balance-value" id="christmas_balance">0.00</span>
+                                        <!-- Pullout Balance -->
+                                        <div class="col-12">
+                                            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                                                <div class="row g-0">
+                                                    <div class="col">
+                                                        <div class="card-body p-3">
+                                                            <label
+                                                                class="text-muted small text-uppercase fw-bold d-block mb-1">
+                                                                <i class="fas fa-circle me-2 text-danger"
+                                                                    style="font-size: 8px;"></i>
+                                                                Total Pullout Balance
+                                                            </label>
+                                                            <div class="d-flex align-items-end">
+                                                                <span class="text-muted me-1">₱</span>
+                                                                <span class="withdrawal-balance-value"
+                                                                    id="total_pullout">0.00</span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-7">
+                                    <!-- Withdrawal Form -->
+                                    <div class="card border-0 shadow-sm rounded-4">
+                                        <div class="card-header bg-white border-0 pt-2 px-4">
+                                            <h6 class="fw-bold mb-0">
+                                                <i class="fas fa-money-bill-wave me-2 text-danger"></i>
+                                                Withdrawal Details
+                                            </h6>
+                                        </div>
+                                        <div class="card-body px-4 pb-4">
+                                            <!-- Amount and Date in same row -->
+                                            <div class="row mb-4">
+                                                <div class="col-md-6">
+                                                    <label class="form-label fw-bold text-muted small mb-2">
+                                                        <i class="fas fa-coins me-1"></i> AMOUNT TO WITHDRAW
+                                                    </label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control form-control-lg"
+                                                            id="withdraw_amount" name="withdraw_amount"
+                                                            placeholder="0.00" min="0" step="0.01" value="">
+                                                        <span class="input-group-text bg-light border-0">PHP</span>
+                                                    </div>
+                                                    <small class="text-muted mt-1 d-block">
+                                                        <i class="fas fa-info-circle me-1"></i>
+                                                        Max withdrawable: ₱<span id="max_withdrawable">0.00</span>
+                                                    </small>
+                                                </div>
+
+                                                <div class="col-md-6">
+                                                    <label class="form-label fw-bold text-muted small mb-2">
+                                                        <i class="fas fa-calendar-alt me-1"></i> WITHDRAWAL DATE
+                                                    </label>
+                                                    <input type="date" class="form-control form-control-lg"
+                                                        id="withdrawal_date" name="withdrawal_date"
+                                                        value="<?php echo date('Y-m-d'); ?>">
+                                                </div>
+                                            </div>
+
+                                            <!-- Withdrawal Reason / Notes -->
+                                            <div class="mb-4">
+                                                <label class="form-label fw-bold text-muted small mb-2">
+                                                    <i class="fas fa-pen me-1"></i> NOTES / REASON
+                                                </label>
+                                                <textarea class="form-control" id="withdrawal_notes"
+                                                    name="withdrawal_notes" rows="1"
+                                                    placeholder="Enter withdrawal reason or notes (optional)"></textarea>
+                                            </div>
+
+                                            <!-- Fee/Category Checkboxes -->
+                                            <!-- Fee/Category Radio Buttons (only 1 can be selected) -->
+                                            <div class="mb-4">
+                                                <label class="form-label fw-bold text-muted small mb-2">
+                                                    <i class="fas fa-tags me-1"></i> WITHDRAWAL CATEGORY
+                                                </label>
+                                                <div class="withdrawal-category-grid">
+                                                    <div class="form-check withdrawal-category-option">
+                                                        <input class="form-check-input" type="radio" id="fee_processing"
+                                                            name="withdrawal_category" value="processing_fee"
+                                                            data-label="Processing Fee">
+                                                        <label class="form-check-label" for="fee_processing">
+                                                            <i class="fas fa-receipt"></i> Processing Fee
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check withdrawal-category-option">
+                                                        <input class="form-check-input" type="radio" id="fee_ticket"
+                                                            name="withdrawal_category" value="ticket"
+                                                            data-label="Ticket">
+                                                        <label class="form-check-label" for="fee_ticket">
+                                                            <i class="fas fa-ticket-alt"></i> Ticket
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check withdrawal-category-option">
+                                                        <input class="form-check-input" type="radio" id="fee_profit"
+                                                            name="withdrawal_category" value="profit"
+                                                            data-label="Profit">
+                                                        <label class="form-check-label" for="fee_profit">
+                                                            <i class="fas fa-chart-line"></i> Profit
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check withdrawal-category-option">
+                                                        <input class="form-check-input" type="radio" id="fee_expansion"
+                                                            name="withdrawal_category" value="expansion"
+                                                            data-label="Expansion">
+                                                        <label class="form-check-label" for="fee_expansion">
+                                                            <i class="fas fa-expand-arrows-alt"></i> Expansion
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check withdrawal-category-option">
+                                                        <input class="form-check-input" type="radio" id="fee_capital"
+                                                            name="withdrawal_category" value="capital"
+                                                            data-label="Capital">
+                                                        <label class="form-check-label" for="fee_capital">
+                                                            <i class="fas fa-building"></i> Capital
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check withdrawal-category-option">
+                                                        <input class="form-check-input" type="radio" id="fee_christmas"
+                                                            name="withdrawal_category" value="christmas"
+                                                            data-label="Christmas">
+                                                        <label class="form-check-label" for="fee_christmas">
+                                                            <i class="fas fa-tree"></i> Christmas Fund
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <small class="text-muted mt-1 d-block">
+                                                    <i class="fas fa-info-circle me-1"></i>
+                                                    Select one category for this withdrawal
+                                                </small>
+                                            </div>
+
+                                            <!-- Quick Amount Selector -->
+                                            <div>
+                                                <label class="form-label fw-bold text-muted small mb-2">
+                                                    <i class="fas fa-bolt me-1"></i> QUICK SELECT
+                                                </label>
+                                                <div class="d-flex gap-2 flex-wrap">
+                                                    <button type="button"
+                                                        class="btn btn-outline-danger btn-sm quick-amount"
+                                                        data-amount="100">₱100</button>
+                                                    <button type="button"
+                                                        class="btn btn-outline-danger btn-sm quick-amount"
+                                                        data-amount="500">₱500</button>
+                                                    <button type="button"
+                                                        class="btn btn-outline-danger btn-sm quick-amount"
+                                                        data-amount="1000">₱1,000</button>
+                                                    <button type="button"
+                                                        class="btn btn-outline-danger btn-sm quick-amount"
+                                                        data-amount="5000">₱5,000</button>
+                                                    <button type="button"
+                                                        class="btn btn-outline-danger btn-sm quick-amount"
+                                                        data-amount="10000">₱10,000</button>
+                                                    <button type="button"
+                                                        class="btn btn-outline-danger btn-sm quick-amount"
+                                                        id="max_amount">Max</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Action Buttons -->
+                                    <div class="row">
+                                        <div class="d-flex justify-content-end">
+                                            <button type="button" id="process_withdrawal" name="submit"
+                                                class="btn btn-primary">
+                                                <i class="fas fa-check-circle me-1"></i> Process Withdrawal
+                                            </button>
+                                            <button type="button" class="btn btn-light ms-2" data-bs-dismiss="modal"
+                                                id="closeModalBtn">
+                                                <i class="fas fa-times me-1"></i> Cancel
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="col-lg-7">
-                            <!-- Withdrawal Form -->
-                            <div class="card border-0 shadow-sm rounded-4">
-                                <div class="card-header bg-white border-0 pt-2 px-4">
-                                    <h6 class="fw-bold mb-0">
-                                        <i class="fas fa-money-bill-wave me-2 text-danger"></i>
-                                        Withdrawal Details
-                                    </h6>
-                                </div>
-                                <div class="card-body px-4 pb-4">
-                                    <!-- Amount and Date in same row -->
-                                    <div class="row mb-4">
-                                        <div class="col-md-6">
-                                            <label class="form-label fw-bold text-muted small mb-2">
-                                                <i class="fas fa-coins me-1"></i> AMOUNT TO WITHDRAW
-                                            </label>
-                                            <div class="input-group">
-                                                <input type="number" class="form-control form-control-lg"
-                                                    id="withdraw_amount" name="withdraw_amount" placeholder="0.00"
-                                                    min="0" step="0.01" value="">
-                                                <span class="input-group-text bg-light border-0">PHP</span>
-                                            </div>
-                                            <small class="text-muted mt-1 d-block">
-                                                <i class="fas fa-info-circle me-1"></i>
-                                                Max withdrawable: ₱<span id="max_withdrawable">0.00</span>
-                                            </small>
-                                        </div>
-
-                                        <div class="col-md-6">
-                                            <label class="form-label fw-bold text-muted small mb-2">
-                                                <i class="fas fa-calendar-alt me-1"></i> WITHDRAWAL DATE
-                                            </label>
-                                            <input type="date" class="form-control form-control-lg" id="withdrawal_date"
-                                                name="withdrawal_date" value="<?php echo date('Y-m-d'); ?>">
-                                        </div>
-                                    </div>
-
-                                    <!-- Withdrawal Reason / Notes -->
-                                    <div class="mb-4">
-                                        <label class="form-label fw-bold text-muted small mb-2">
-                                            <i class="fas fa-pen me-1"></i> NOTES / REASON
-                                        </label>
-                                        <textarea class="form-control" id="withdrawal_notes" name="withdrawal_notes"
-                                            rows="1"
-                                            placeholder="Enter withdrawal reason or notes (optional)"></textarea>
-                                    </div>
-
-                                    <!-- Fee/Category Checkboxes -->
-                                    <!-- Fee/Category Radio Buttons (only 1 can be selected) -->
-                                    <div class="mb-4">
-                                        <label class="form-label fw-bold text-muted small mb-2">
-                                            <i class="fas fa-tags me-1"></i> WITHDRAWAL CATEGORY
-                                        </label>
-                                        <div class="withdrawal-category-grid">
-                                            <div class="form-check withdrawal-category-option">
-                                                <input class="form-check-input" type="radio" id="fee_processing"
-                                                    name="withdrawal_category" value="processing_fee"
-                                                    data-label="Processing Fee">
-                                                <label class="form-check-label" for="fee_processing">
-                                                    <i class="fas fa-receipt"></i> Processing Fee
-                                                </label>
-                                            </div>
-                                            <div class="form-check withdrawal-category-option">
-                                                <input class="form-check-input" type="radio" id="fee_ticket"
-                                                    name="withdrawal_category" value="ticket" data-label="Ticket">
-                                                <label class="form-check-label" for="fee_ticket">
-                                                    <i class="fas fa-ticket-alt"></i> Ticket
-                                                </label>
-                                            </div>
-                                            <div class="form-check withdrawal-category-option">
-                                                <input class="form-check-input" type="radio" id="fee_profit"
-                                                    name="withdrawal_category" value="profit" data-label="Profit">
-                                                <label class="form-check-label" for="fee_profit">
-                                                    <i class="fas fa-chart-line"></i> Profit
-                                                </label>
-                                            </div>
-                                            <div class="form-check withdrawal-category-option">
-                                                <input class="form-check-input" type="radio" id="fee_expansion"
-                                                    name="withdrawal_category" value="expansion" data-label="Expansion">
-                                                <label class="form-check-label" for="fee_expansion">
-                                                    <i class="fas fa-expand-arrows-alt"></i> Expansion
-                                                </label>
-                                            </div>
-                                            <div class="form-check withdrawal-category-option">
-                                                <input class="form-check-input" type="radio" id="fee_capital"
-                                                    name="withdrawal_category" value="capital" data-label="Capital">
-                                                <label class="form-check-label" for="fee_capital">
-                                                    <i class="fas fa-building"></i> Capital
-                                                </label>
-                                            </div>
-                                            <div class="form-check withdrawal-category-option">
-                                                <input class="form-check-input" type="radio" id="fee_christmas"
-                                                    name="withdrawal_category" value="christmas" data-label="Christmas">
-                                                <label class="form-check-label" for="fee_christmas">
-                                                    <i class="fas fa-tree"></i> Christmas Fund
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <small class="text-muted mt-1 d-block">
-                                            <i class="fas fa-info-circle me-1"></i>
-                                            Select one category for this withdrawal
-                                        </small>
-                                    </div>
-
-                                    <!-- Quick Amount Selector -->
-                                    <div>
-                                        <label class="form-label fw-bold text-muted small mb-2">
-                                            <i class="fas fa-bolt me-1"></i> QUICK SELECT
-                                        </label>
-                                        <div class="d-flex gap-2 flex-wrap">
-                                            <button type="button" class="btn btn-outline-danger btn-sm quick-amount"
-                                                data-amount="100">₱100</button>
-                                            <button type="button" class="btn btn-outline-danger btn-sm quick-amount"
-                                                data-amount="500">₱500</button>
-                                            <button type="button" class="btn btn-outline-danger btn-sm quick-amount"
-                                                data-amount="1000">₱1,000</button>
-                                            <button type="button" class="btn btn-outline-danger btn-sm quick-amount"
-                                                data-amount="5000">₱5,000</button>
-                                            <button type="button" class="btn btn-outline-danger btn-sm quick-amount"
-                                                data-amount="10000">₱10,000</button>
-                                            <button type="button" class="btn btn-outline-danger btn-sm quick-amount"
-                                                id="max_amount">Max</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Action Buttons -->
-                            <div class="row">
-                                <div class="d-flex justify-content-end">
-                                    <button type="button" id="process_withdrawal" name="submit" class="btn btn-primary">
-                                        <i class="fas fa-check-circle me-1"></i> Process Withdrawal
-                                    </button>
-                                    <button type="button" class="btn btn-light ms-2" data-bs-dismiss="modal"
-                                        id="closeModalBtn">
-                                        <i class="fas fa-times me-1"></i> Cancel
-                                    </button>
-                                </div>
-                            </div>
-                            </div>
                             </div>
                         </div>
                     </div>
