@@ -1060,7 +1060,7 @@
 
         <ul class="navbar-nav ms-auto" style="margin-right:122px;">
 
-            <li class="nav-item d-flex align-items-center">
+            <li class="nav-item d-flex align-items-center" id="seasonal-effects-control">
                 <a href="javascript:void(0)" class="nav-link d-flex align-items-center gap-2" id="snow-toggle"
                     onclick="toggleSnow()">
 
@@ -1225,12 +1225,14 @@
             const snow = document.getElementById('snow');
             const text = document.getElementById('snow-text');
             const toggle = document.getElementById('snow-switch');
+            const control = document.getElementById('seasonal-effects-control');
             const cursorDust = document.getElementById('cursor-dust');
             const cursorTrail = document.getElementById('cursor-trail');
             if (!snow || !text || !toggle || !cursorDust || !cursorTrail) return;
 
             toggle.checked = enabled;
             const hasSeasonalEffects = currentSeasonalMode !== 'none';
+            if (control) control.classList.toggle('d-none', !hasSeasonalEffects);
             snow.style.display = enabled && hasSeasonalEffects ? 'block' : 'none';
             cursorDust.style.display = enabled && hasSeasonalEffects ? 'block' : 'none';
             cursorTrail.style.display = enabled && hasSeasonalEffects ? 'block' : 'none';
