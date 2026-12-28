@@ -990,7 +990,8 @@
 
         @media (max-width: 1050px) {
             #main-navbar .menu-label,
-            #main-navbar #snow-text {
+            #main-navbar #snow-text,
+            #main-navbar #dark-mode-text {
                 display: none;
             }
 
@@ -998,7 +999,161 @@
                 column-gap: 8px !important;
             }
         }
+
+        html.dark-mode {
+            color-scheme: dark;
+        }
+
+        html.dark-mode body {
+            background: #111827 !important;
+            color: #e5e7eb !important;
+        }
+
+        html.dark-mode #main-navbar {
+            background: #0b1220 !important;
+        }
+
+        html.dark-mode .card-header {
+            background-color: #1f2937 !important;
+            background-image: none !important;
+            border-color: #374151 !important;
+            color: #f3f4f6 !important;
+        }
+
+        html.dark-mode body.dashboard-page .card-header {
+            background: #1f2937 !important;
+            border-color: #374151 !important;
+            color: #f3f4f6 !important;
+        }
+
+        html.dark-mode .card-header .card-title,
+        html.dark-mode .card-header h1,
+        html.dark-mode .card-header h2,
+        html.dark-mode .card-header h3,
+        html.dark-mode .card-header h4,
+        html.dark-mode .card-header h5,
+        html.dark-mode .card-header h6 {
+            color: #f9fafb !important;
+        }
+
+        html.dark-mode .main-content,
+        html.dark-mode .page-content,
+        html.dark-mode .container-fluid,
+        html.dark-mode .container,
+        html.dark-mode .content {
+            color: #e5e7eb;
+        }
+
+        html.dark-mode .card,
+        html.dark-mode .modal-content,
+        html.dark-mode .dropdown-menu,
+        html.dark-mode .offcanvas,
+        html.dark-mode .popover,
+        html.dark-mode .toast,
+        html.dark-mode .accordion-item,
+        html.dark-mode .list-group-item,
+        html.dark-mode .dataTables_wrapper .dataTables_processing {
+            background-color: #1f2937 !important;
+            border-color: #374151 !important;
+            color: #e5e7eb !important;
+        }
+
+        html.dark-mode h1,
+        html.dark-mode h2,
+        html.dark-mode h3,
+        html.dark-mode h4,
+        html.dark-mode h5,
+        html.dark-mode h6,
+        html.dark-mode label,
+        html.dark-mode .card-title,
+        html.dark-mode .modal-title,
+        html.dark-mode .text-dark,
+        html.dark-mode .dataTables_wrapper,
+        html.dark-mode .dataTables_info,
+        html.dark-mode .dataTables_length,
+        html.dark-mode .dataTables_filter,
+        html.dark-mode .dataTables_paginate {
+            color: #e5e7eb !important;
+        }
+
+        html.dark-mode .bg-white,
+        html.dark-mode .bg-light,
+        html.dark-mode .table-light,
+        html.dark-mode .table-light th,
+        html.dark-mode .table-light td,
+        html.dark-mode .form-control,
+        html.dark-mode .form-select,
+        html.dark-mode input:not([type="checkbox"]):not([type="radio"]),
+        html.dark-mode textarea,
+        html.dark-mode select {
+            background-color: #111827 !important;
+            border-color: #4b5563 !important;
+            color: #e5e7eb !important;
+        }
+
+        html.dark-mode .table,
+        html.dark-mode .table > :not(caption) > * > *,
+        html.dark-mode .table-striped > tbody > tr:nth-of-type(odd) > *,
+        html.dark-mode .table-hover > tbody > tr:hover > * {
+            --bs-table-bg: transparent;
+            --bs-table-color: #e5e7eb;
+            --bs-table-striped-bg: transparent;
+            --bs-table-hover-bg: rgba(255, 255, 255, .05);
+            background-color: transparent !important;
+            border-color: #374151 !important;
+            color: #e5e7eb !important;
+        }
+
+        html.dark-mode .table-hover > tbody > tr:hover > * {
+            background-color: rgba(255, 255, 255, .05) !important;
+        }
+
+        html.dark-mode .box-info li {
+            background-color: #1f2937 !important;
+            color: #f3f4f6 !important;
+        }
+
+        html.dark-mode .box-info li .text h3 {
+            color: #f9fafb !important;
+        }
+
+        html.dark-mode .box-info li .text p:not(.text-danger) {
+            color: #d1d5db !important;
+        }
+
+        html.dark-mode .text-muted,
+        html.dark-mode .form-text,
+        html.dark-mode small {
+            color: #9ca3af !important;
+        }
+
+        html.dark-mode .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        #dark-mode-toggle {
+            white-space: nowrap;
+            color: #fff;
+            border: 0;
+            background: transparent;
+        }
+
+        #dark-mode-toggle:hover,
+        #dark-mode-toggle:focus-visible {
+            color: #fff;
+            background-color: rgba(255, 255, 255, .1);
+        }
     </style>
+
+    <script>
+        try {
+            if (localStorage.getItem('loanMonitoringTheme') === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+            }
+        } catch (error) {
+            // Keep the default light theme when storage is unavailable.
+        }
+    </script>
 
 </head>
 
@@ -1059,6 +1214,14 @@
         </ul>
 
         <ul class="navbar-nav ms-auto" style="margin-right:122px;">
+
+            <li class="nav-item d-flex align-items-center">
+                <button type="button" class="nav-link d-flex align-items-center gap-2" id="dark-mode-toggle"
+                    aria-label="Turn on dark mode" aria-pressed="false" onclick="toggleDarkMode()">
+                    <i class="bx bx-moon" id="dark-mode-icon" aria-hidden="true"></i>
+                    <span id="dark-mode-text">Dark mode</span>
+                </button>
+            </li>
 
             <li class="nav-item d-flex align-items-center" id="seasonal-effects-control">
                 <a href="javascript:void(0)" class="nav-link d-flex align-items-center gap-2" id="snow-toggle"
@@ -1129,6 +1292,32 @@
                 });
             });
         });
+
+        function updateDarkModeButton() {
+            const enabled = document.documentElement.classList.contains('dark-mode');
+            const button = document.getElementById('dark-mode-toggle');
+            const icon = document.getElementById('dark-mode-icon');
+            const text = document.getElementById('dark-mode-text');
+            if (!button || !icon || !text) return;
+
+            button.setAttribute('aria-pressed', String(enabled));
+            button.setAttribute('aria-label', enabled ? 'Turn off dark mode' : 'Turn on dark mode');
+            icon.className = enabled ? 'bx bx-sun' : 'bx bx-moon';
+            text.textContent = enabled ? 'Light mode' : 'Dark mode';
+        }
+
+        function toggleDarkMode() {
+            const enabled = document.documentElement.classList.toggle('dark-mode');
+            try {
+                localStorage.setItem('loanMonitoringTheme', enabled ? 'dark' : 'light');
+            } catch (error) {
+                // The theme still works for this page when storage is unavailable.
+            }
+            updateDarkModeButton();
+            document.dispatchEvent(new CustomEvent('loan-theme-change', { detail: { dark: enabled } }));
+        }
+
+        document.addEventListener('DOMContentLoaded', updateDarkModeButton);
 
         let currentSeasonalMode = 'none';
 
