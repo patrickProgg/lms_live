@@ -1233,10 +1233,14 @@
             const hasSeasonalEffects = currentSeasonalMode !== 'none';
             snow.style.display = enabled && hasSeasonalEffects ? 'block' : 'none';
             cursorDust.style.display = enabled && hasSeasonalEffects ? 'block' : 'none';
-            cursorTrail.style.display = enabled || !hasSeasonalEffects ? 'block' : 'none';
+            cursorTrail.style.display = enabled && hasSeasonalEffects ? 'block' : 'none';
+            if (!enabled || !hasSeasonalEffects) {
+                trailPoints = [];
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
             applyChristmasButtonEffects(enabled);
 
-            text.textContent = !hasSeasonalEffects ? 'Cursor Trail: ON'
+            text.textContent = !hasSeasonalEffects ? 'Effects: OFF'
                 : !enabled ? 'Effects: OFF'
                 : currentSeasonalMode === 'halloween' ? 'Ghosts: ON'
                     : currentSeasonalMode === 'christmas' ? 'Snow: ON'
@@ -1350,6 +1354,10 @@
 
         // Track cursor for BOTH effects
         document.addEventListener('mousemove', function (e) {
+
+            if (currentSeasonalMode === 'none' || !document.getElementById('snow-switch')?.checked) {
+                return;
+            }
 
             mouseX = e.clientX;
             mouseY = e.clientY;
