@@ -255,6 +255,7 @@
         serverSide: true,
         searching: true,
         ordering: true,
+        order: [[1, 'desc']],
         ajax: {
             url: '<?php echo site_url('Expenses_cont/get_expenses'); ?>',
             type: 'POST',

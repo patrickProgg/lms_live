@@ -1072,6 +1072,7 @@
         serverSide: true,
         searching: true,
         ordering: true,
+        order: [[1, 'desc']],
         ajax: {
             url: '<?php echo site_url('PullOut_cont/get_pull_out'); ?>',
             type: 'POST',
