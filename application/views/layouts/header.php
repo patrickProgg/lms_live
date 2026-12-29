@@ -419,25 +419,11 @@
         }
 
         @keyframes ghostFall {
-            0% {
-                transform: translateY(-50px) translateX(0) rotate(-8deg);
-            }
-
-            25% {
-                transform: translateY(25vh) translateX(25px) rotate(8deg);
-            }
-
-            50% {
-                transform: translateY(50vh) translateX(-20px) rotate(-8deg);
-            }
-
-            75% {
-                transform: translateY(75vh) translateX(20px) rotate(8deg);
-            }
-
-            100% {
-                transform: translateY(110vh) translateX(-10px) rotate(-8deg);
-            }
+            0% { transform: translateY(-50px) translateX(0) rotate(-8deg); }
+            25% { transform: translateY(25vh) translateX(25px) rotate(8deg); }
+            50% { transform: translateY(50vh) translateX(-20px) rotate(-8deg); }
+            75% { transform: translateY(75vh) translateX(20px) rotate(8deg); }
+            100% { transform: translateY(110vh) translateX(-10px) rotate(-8deg); }
         }
 
         body.seasonal-halloween .btn.christmas-effects::before {
@@ -460,16 +446,8 @@
             box-shadow: 0 8px 24px rgba(22, 30, 54, .14);
         }
 
-        .seasonal-banner[hidden] {
-            display: none !important;
-        }
-
-        .seasonal-banner-copy {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
+        .seasonal-banner[hidden] { display: none !important; }
+        .seasonal-banner-copy { display: flex; align-items: center; gap: 14px; }
         .seasonal-banner-icon {
             width: 54px;
             height: 54px;
@@ -477,7 +455,6 @@
             overflow: hidden;
             border-radius: 50%;
         }
-
         .seasonal-banner-icon img {
             display: block;
             width: 100%;
@@ -486,25 +463,9 @@
             /* filter: blur(1.5px); */
             transform: scale(1.08);
         }
-
-        .seasonal-banner-title {
-            display: block;
-            font-weight: 700;
-            font-size: 16px;
-        }
-
-        .seasonal-banner-date {
-            display: block;
-            opacity: .88;
-            font-size: 12px;
-            margin-top: 2px;
-        }
-
-        .seasonal-banner-countdown {
-            font-size: 12px;
-            font-weight: 600;
-            text-align: right;
-        }
+        .seasonal-banner-title { display: block; font-weight: 700; font-size: 16px; }
+        .seasonal-banner-date { display: block; opacity: .88; font-size: 12px; margin-top: 2px; }
+        .seasonal-banner-countdown { font-size: 12px; font-weight: 600; text-align: right; }
 
         body.seasonal-christmas .seasonal-banner {
             background: linear-gradient(115deg, #123d34, #1d7254 58%, #9a2638);
@@ -556,24 +517,14 @@
         }
 
         @media (max-width: 576px) {
-            .seasonal-banner {
-                margin-left: 12px;
-                margin-right: 12px;
-                padding: 12px 14px;
-            }
-
-            .seasonal-banner-countdown {
-                max-width: 115px;
-            }
+            .seasonal-banner { margin-left: 12px; margin-right: 12px; padding: 12px 14px; }
+            .seasonal-banner-countdown { max-width: 115px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-
             body.seasonal-halloween .snowflake,
             body.seasonal-christmas .snowflake,
-            body.seasonal-newyear .snowflake {
-                animation-duration: 24s !important;
-            }
+            body.seasonal-newyear .snowflake { animation-duration: 24s !important; }
         }
 
         @keyframes fall {
@@ -983,7 +934,7 @@
             box-shadow: 0 2px 10px rgba(15, 23, 42, .18) !important;
         }
 
-        #main-navbar>*,
+        #main-navbar > *,
         #main-navbar .navbar-nav,
         #main-navbar .nav-item,
         #main-navbar .nav-link {
@@ -1038,7 +989,6 @@
         }
 
         @media (max-width: 1050px) {
-
             #main-navbar .menu-label,
             #main-navbar #snow-text,
             #main-navbar #dark-mode-text {
@@ -1143,9 +1093,9 @@
         }
 
         html.dark-mode .table,
-        html.dark-mode .table> :not(caption)>*>*,
-        html.dark-mode .table-striped>tbody>tr:nth-of-type(odd)>*,
-        html.dark-mode .table-hover>tbody>tr:hover>* {
+        html.dark-mode .table > :not(caption) > * > *,
+        html.dark-mode .table-striped > tbody > tr:nth-of-type(odd) > *,
+        html.dark-mode .table-hover > tbody > tr:hover > * {
             --bs-table-bg: transparent;
             --bs-table-color: #e5e7eb;
             --bs-table-striped-bg: transparent;
@@ -1155,7 +1105,7 @@
             color: #e5e7eb !important;
         }
 
-        html.dark-mode .table-hover>tbody>tr:hover>* {
+        html.dark-mode .table-hover > tbody > tr:hover > * {
             background-color: rgba(255, 255, 255, .05) !important;
         }
 
@@ -1180,6 +1130,33 @@
 
         html.dark-mode .btn-close {
             filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        html.dark-mode .swal2-popup {
+            background: #1f2937 !important;
+            color: #e5e7eb !important;
+            border: 1px solid #374151;
+        }
+
+        html.dark-mode .swal2-title,
+        html.dark-mode .swal2-html-container,
+        html.dark-mode .swal2-content,
+        html.dark-mode .swal2-validation-message,
+        html.dark-mode .swal2-footer {
+            color: #e5e7eb !important;
+        }
+
+        html.dark-mode .swal2-input,
+        html.dark-mode .swal2-file,
+        html.dark-mode .swal2-textarea,
+        html.dark-mode .swal2-select {
+            background: #111827 !important;
+            border-color: #4b5563 !important;
+            color: #f3f4f6 !important;
+        }
+
+        html.dark-mode .swal2-validation-message {
+            background: #263244 !important;
         }
 
         #dark-mode-toggle {
@@ -1208,8 +1185,7 @@
 
 </head>
 
-<body
-    class="<?= ($this->router->fetch_class() === 'View_ui_cont' && in_array($this->router->fetch_method(), ['dashboard', 'index'], true)) ? 'dashboard-page' : '' ?>">
+    <body class="<?= ($this->router->fetch_class() === 'View_ui_cont' && in_array($this->router->fetch_method(), ['dashboard', 'index'], true)) ? 'dashboard-page' : '' ?>">
     <div id="ice-overlay"></div>
     <div id="frost-glass"></div>
     <div id="snow"></div>
@@ -1485,9 +1461,9 @@
 
             text.textContent = !hasSeasonalEffects ? 'Effects: OFF'
                 : !enabled ? 'Effects: OFF'
-                    : currentSeasonalMode === 'halloween' ? 'Ghosts: ON'
-                        : currentSeasonalMode === 'christmas' ? 'Snow: ON'
-                            : currentSeasonalMode === 'newyear' ? 'Confetti: ON' : 'Effects: ON';
+                : currentSeasonalMode === 'halloween' ? 'Ghosts: ON'
+                    : currentSeasonalMode === 'christmas' ? 'Snow: ON'
+                        : currentSeasonalMode === 'newyear' ? 'Confetti: ON' : 'Effects: ON';
 
             if (persistChoice) {
                 localStorage.setItem('snowEnabled', String(enabled));
