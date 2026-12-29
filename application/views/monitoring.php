@@ -2774,6 +2774,7 @@
         searching: true,
         ordering: true,
         autoWidth: false,
+        order: [[0, 'desc']],
         ajax: {
             url: '<?php echo site_url('Monitoring_cont/get_variance_data'); ?>',
             type: 'POST',
