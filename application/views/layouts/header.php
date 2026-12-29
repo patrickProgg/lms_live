@@ -360,14 +360,14 @@
             text-transform: capitalize;
         }
 
-        table.dataTable thead .sorting:after,
+        /* table.dataTable thead .sorting:after,
         table.dataTable thead .sorting_asc:after,
         table.dataTable thead .sorting_desc:after,
         table.dataTable thead .sorting:before,
         table.dataTable thead .sorting_asc:before,
         table.dataTable thead .sorting_desc:before {
             display: none !important;
-        }
+        } */
 
         table.dataTable thead .sorting,
         table.dataTable thead .sorting_asc,
