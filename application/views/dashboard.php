@@ -319,7 +319,7 @@
         <i id="cardToggleIcon" class='bx bx-chevron-up' style="font-size: 22px; cursor: pointer;"
             onclick="togglePullOutCard()"></i>
     </div>
-    <hr style="margin: 0 15px 10px 30px; border: 0; border-top: 1px solid #ddd;">
+    <hr style="margin: 0 15px 10px 0; border: 0; border-top: 1px solid #ddd;">
 
     <ul class="box-info" id="pullOutCard">
         <!-- pull out running total -->
