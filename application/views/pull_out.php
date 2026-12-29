@@ -254,6 +254,108 @@
         transition: background-color 0.2s;
     }
 
+    html.dark-mode .total-box {
+        background: #1f2937 !important;
+        border-color: #374151 !important;
+    }
+
+    html.dark-mode #content main .table-data > div {
+        background: #111827 !important;
+        color: #e5e7eb !important;
+    }
+
+    html.dark-mode .total-label,
+    html.dark-mode .withdrawal-balance-grid label,
+    html.dark-mode .withdrawal-balance-grid .text-muted,
+    html.dark-mode #addPullOut .form-label,
+    html.dark-mode #withdrawPullout .form-label,
+    html.dark-mode #withdrawHistoryModal .form-label {
+        color: #aebbd0 !important;
+    }
+
+    html.dark-mode .total-value,
+    html.dark-mode .withdrawal-balance-grid .withdrawal-balance-value {
+        color: #e5e7eb !important;
+    }
+
+    html.dark-mode .withdrawal-category-option .form-check-label {
+        background: #111827 !important;
+        border-color: #374151 !important;
+        color: #e5e7eb !important;
+    }
+
+    html.dark-mode .withdrawal-category-option .form-check-label:hover {
+        background: #263244 !important;
+        border-color: #64748b !important;
+    }
+
+    html.dark-mode .withdrawal-category-option .form-check-input:checked + .form-check-label {
+        background: #1e3a5f !important;
+        border-color: #60a5fa !important;
+        color: #eff6ff !important;
+    }
+
+    html.dark-mode .withdrawal-category-option .form-check-label i {
+        background: #263244 !important;
+        color: #bfdbfe !important;
+    }
+
+    html.dark-mode .withdrawal-category-option .form-check-input:checked + .form-check-label i {
+        background: #1d4b7a !important;
+        color: #dbeafe !important;
+    }
+
+    html.dark-mode .withdrawal-balance-grid .card,
+    html.dark-mode .withdrawal-balance-grid > .col-12 .card {
+        background: #1f2937 !important;
+        border-color: #374151 !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .22) !important;
+    }
+
+    html.dark-mode .withdrawal-balance-grid > .col-12 .card {
+        background: #263244 !important;
+    }
+
+    html.dark-mode .modal-header.bg-light,
+    html.dark-mode .modal-content .card-header.bg-white {
+        background: #1f2937 !important;
+        border-color: #374151 !important;
+        color: #f3f4f6 !important;
+    }
+
+    html.dark-mode .modal-content .card-header.bg-white h6,
+    html.dark-mode .modal-content .modal-title,
+    html.dark-mode .modal-content h6 {
+        color: #f3f4f6 !important;
+    }
+
+    html.dark-mode .input-group-text,
+    html.dark-mode .modal-content .bg-light {
+        background-color: #263244 !important;
+        border-color: #374151 !important;
+        color: #cbd5e1 !important;
+    }
+
+    html.dark-mode .btn-light {
+        background-color: #263244 !important;
+        border-color: #475569 !important;
+        color: #e5e7eb !important;
+    }
+
+    html.dark-mode #pull_out_table thead,
+    html.dark-mode #withdrawalHistoryTable thead {
+        --bs-table-bg: #263244;
+        background-color: #263244 !important;
+        color: #f3f4f6 !important;
+    }
+
+    html.dark-mode #pull_out_table thead th,
+    html.dark-mode #withdrawalHistoryTable thead th {
+        background-color: #263244 !important;
+        border-color: #374151 !important;
+        color: #f3f4f6 !important;
+    }
+
     /* Responsive adjustments */
     @media (max-width: 768px) {
         .modal-dialog {

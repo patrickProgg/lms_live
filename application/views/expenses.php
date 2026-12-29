@@ -56,6 +56,58 @@
     .bg-light {
         background-color: #f8f9fa !important;
     }
+
+    html.dark-mode #content main .table-data > div {
+        background: #111827 !important;
+        color: #e5e7eb !important;
+    }
+
+    html.dark-mode .total-box {
+        background: #1f2937 !important;
+        border-color: #374151 !important;
+    }
+
+    html.dark-mode .total-label,
+    html.dark-mode #addExpenses .form-label {
+        color: #aebbd0 !important;
+    }
+
+    html.dark-mode .total-value {
+        color: #e5e7eb !important;
+    }
+
+    html.dark-mode .modal-header.bg-light,
+    html.dark-mode .modal-content .card-header.bg-white {
+        background: #1f2937 !important;
+        border-color: #374151 !important;
+        color: #f3f4f6 !important;
+    }
+
+    html.dark-mode .modal-content .card-header.bg-white h6,
+    html.dark-mode .modal-content .modal-title {
+        color: #f3f4f6 !important;
+    }
+
+    html.dark-mode .input-group-text,
+    html.dark-mode .modal-content .bg-light {
+        background-color: #263244 !important;
+        border-color: #374151 !important;
+        color: #cbd5e1 !important;
+    }
+
+    html.dark-mode .btn-light {
+        background-color: #263244 !important;
+        border-color: #475569 !important;
+        color: #e5e7eb !important;
+    }
+
+    html.dark-mode #expenses_table thead,
+    html.dark-mode #expenses_table thead th {
+        --bs-table-bg: #263244;
+        background-color: #263244 !important;
+        border-color: #374151 !important;
+        color: #f3f4f6 !important;
+    }
 </style>
 <section id="content">
     <main>
